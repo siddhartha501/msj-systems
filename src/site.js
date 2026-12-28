@@ -1,0 +1,202 @@
+const menu = document.querySelector('.menu')
+const nav = document.querySelector('nav')
+const mobile = matchMedia('(max-width: 760px)')
+function toggleMenu(open) {
+  menu.hidden = !mobile.matches
+  nav.hidden = mobile.matches && !open
+  menu.setAttribute('aria-expanded', String(open))
+}
+function layoutMenu() {
+  const contact = document.querySelector('.outline')
+  if (mobile.matches) menu.before(contact)
+  else nav.after(contact)
+  toggleMenu(false)
+}
+layoutMenu()
+mobile.addEventListener('change', layoutMenu)
+menu.onclick = () => toggleMenu(nav.hidden)
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobile.matches && !nav.hidden) {
+    toggleMenu(false)
+    menu.focus()
+  }
+})
+document.addEventListener('click', e => {
+  if (!nav.hidden && mobile.matches && !menu.contains(e.target)) toggleMenu(false)
+  const service = e.target.closest('[data-service]')
+  if (service) form.elements.tipo.value = service.dataset.service
+})
+document.addEventListener('focusin', e => {
+  if (!nav.hidden && mobile.matches && !e.target.closest('header')) toggleMenu(false)
+})
+
+const form = document.querySelector('#contacto form')
+if (form) {
+const project = form.elements.proyecto
+form.hidden = false
+project.oninput = () => project.setCustomValidity(project.value.trim() ? '' : 'Describe tu proyecto.')
+form.onsubmit = async event => {
+  event.preventDefault()
+  const subject = form.elements.tipo.value
+  const body = project.value.trim()
+  const recipient = form.dataset.email
+  if (recipient) {
+    location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+    return
+  }
+  const message = subject + '\n\n' + body
+  const status = feedback.querySelector('[role="status"]')
+  const fallback = feedback.querySelector('textarea')
+  feedback.hidden = false
+  fallback.hidden = true
+  try {
+    await navigator.clipboard.writeText(message)
+    status.textContent = status.dataset.ok
+  } catch {
+    status.textContent = status.dataset.manual
+    fallback.hidden = false
+    fallback.value = message
+    fallback.select()
+  }
+}
+const feedback = form.querySelector('.feedback')
+form.addEventListener('input', () => {feedback.hidden = true})
+
+}
+const playback = document.querySelector('.playback')
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+if (playback) {
+const motion = JSON.parse(playback.dataset.motion)
+const pieces = [...document.querySelectorAll('.piece')]
+let automatic = motion.automatica
+let visible = false
+let animations = []
+
+function syncMotion() {
+  playback.hidden = reduce.matches
+  playback.dataset.playing = String(automatic)
+  playback.title = automatic ? playback.dataset.pause : playback.dataset.play
+  playback.setAttribute('aria-label',playback.title)
+  for (const animation of animations) {
+    if (automatic && visible && !document.hidden) animation.play()
+    else animation.pause()
+  }
+}
+function setupMotion(){
+  animations.forEach(a=>a.cancel())
+  animations=[]
+  if(!reduce.matches){
+    const {armadoMs, reposoMs, desarmadoMs, pausaCaosMs} = motion
+    const total = armadoMs + reposoMs + desarmadoMs + pausaCaosMs
+    animations=pieces.map((piece,i)=>{
+      const [x,y]=piece.dataset.vector.split(' ')
+      const loose='translate('+x+'px,'+y+'px)'
+      const fixed='translate(0px,0px)'
+      const order=i/(pieces.length-1)
+      const start=armadoMs*.68*order
+      const back=armadoMs+reposoMs+desarmadoMs*.48*(1-order)
+      const easing='cubic-bezier(.4,0,.18,1)'
+      return piece.animate([
+        {transform:loose,offset:0},
+        {transform:loose,offset:start/total,easing},
+        {transform:fixed,offset:(start+armadoMs*.32)/total},
+        {transform:fixed,offset:back/total,easing},
+        {transform:loose,offset:(back+desarmadoMs*.52)/total},
+        {transform:loose,offset:1}
+      ],{duration:total,iterations:Infinity})
+    })
+  }
+  syncMotion()
+}
+playback.onclick=()=>{automatic=!automatic;syncMotion()}
+reduce.addEventListener('change',setupMotion)
+document.addEventListener('visibilitychange',syncMotion)
+new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting
+  syncMotion()
+}).observe(document.querySelector('.diagram'))
+setupMotion()
+}
+
+const dialog = document.querySelector('#proyectos dialog')
+for (const gallery of document.querySelectorAll('.gallery')) {
+  const buttons = gallery.querySelectorAll('.choices button')
+  const slides = gallery.querySelectorAll('.slide')
+  const toggle = gallery.querySelector('.rotate')
+  const frames = gallery.querySelector('.frames')
+  let current = 0
+  let playing = !reduce.matches
+  let visible = false
+  let timer
+
+  function schedule() {
+    clearTimeout(timer)
+    toggle.hidden = slides.length < 2 || reduce.matches
+    toggle.dataset.playing = String(playing)
+    toggle.title = playing ? 'Pausar galería' : 'Reproducir galería'
+    toggle.setAttribute('aria-label', toggle.title)
+    if (!playing || !visible || document.hidden || dialog.open || toggle.hidden) return
+    timer = setTimeout(() => show((current+1) % slides.length), Number(gallery.dataset.delay))
+  }
+
+  function show(index) {
+    const previous = current
+    current = index
+    buttons.forEach((button,i) => {
+      button.setAttribute('aria-pressed', String(i === current))
+      slides[i].hidden = i !== current
+    })
+    frames.querySelector('.outgoing')?.remove()
+    if (!reduce.matches && previous !== current) {
+      const last = slides[previous].querySelector('img').cloneNode()
+      last.className = 'outgoing'
+      last.alt = ''
+      frames.append(last)
+      const fade = last.animate([{opacity:1},{opacity:0}],{duration:1400,easing:'ease-in-out'})
+      fade.onfinish = () => last.remove()
+    }
+    schedule()
+  }
+  toggle.onclick = () => {
+    playing = !playing
+    schedule()
+  }
+  buttons.forEach((button,i) => {
+    button.onclick = () => show(i)
+  })
+  frames.onfocusin = e => { if (e.target.matches(':focus-visible')) clearTimeout(timer) }
+  frames.onfocusout = schedule
+  document.addEventListener('visibilitychange',schedule)
+  dialog.addEventListener('close',schedule)
+  reduce.addEventListener('change',()=>{ playing = !reduce.matches; schedule() })
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .35
+    schedule()
+  },{threshold:[0,.35]}).observe(gallery)
+  schedule()
+  slides.forEach(slide=>{
+    slide.onclick=event=>{
+      if(!dialog.showModal || event.ctrlKey || event.metaKey) return
+      event.preventDefault()
+      dialog.querySelector('.viewer').replaceChildren(slide.querySelector('img').cloneNode())
+      dialog.showModal()
+      schedule()
+    }
+  })
+}
+if(dialog){
+  dialog.onclick=event=>{if(event.target===dialog)dialog.close()}
+  dialog.querySelector('.viewer').onclick=event=>event.currentTarget.classList.toggle('zoom')
+  dialog.onclose=()=>dialog.querySelector('.viewer').classList.remove('zoom')
+}
+
+// El contenido sigue visible sin JavaScript o con movimiento reducido.
+const reveal = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue
+    reveal.unobserve(entry.target)
+    if (!reduce.matches) entry.target.classList.add('entered')
+  }
+}, {threshold:.12})
+document.querySelectorAll('.service,.split .label,.case,main>section,footer').forEach(node=>reveal.observe(node))
+

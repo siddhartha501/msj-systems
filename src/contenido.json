@@ -1,0 +1,186 @@
+{
+  "empresa": {
+    "nombre": "MSJ Systems",
+    "correo": "",
+    "url": "",
+    "titulo": "Sistemas a medida y desarrollo web personalizado",
+    "descripcion": "Diseñamos y desarrollamos páginas web, sistemas personalizados y soluciones digitales adaptadas a las necesidades de cada negocio.",
+    "facebook": "https://www.facebook.com/profile.php?id=61598081524772"
+  },
+  "animacion": {
+    "automatica": true,
+    "galeriaMs": 7500,
+    "armadoMs": 7200,
+    "reposoMs": 4800,
+    "desarmadoMs": 3800,
+    "pausaCaosMs": 1500
+  },
+  "textos": {
+    "soluciones": "Soluciones",
+    "metodologia": "Metodología",
+    "nosotros": "Nosotros",
+    "contacto": "Contacto",
+    "titular": "Sistemas y páginas web",
+    "destacado": "a tu medida.",
+    "presentacion": "En MSJ Systems desarrollamos desde páginas web sencillas hasta sistemas complejos para organizar inventarios, contratos y proyectos.",
+    "principal": "Cuéntanos tu proyecto",
+    "secundaria": "Ver soluciones",
+    "portafolio": "Proyectos",
+    "pausar": "Pausar animación",
+    "reproducir": "Reproducir animación",
+    "oferta": "Nuestras soluciones",
+    "consulta": "Consultar sobre esta solución",
+    "proceso": "Del caos al orden.",
+    "enfoque": "Partimos de una tarea real de tu negocio y trabajamos contigo hasta que tu equipo pueda realizarla en el nuevo sitio o sistema.",
+    "identidad": "Sistemas, Modelos y Jerarquía.",
+    "equipo": "Somos una consultora de tecnología. Diseñamos sitios web y software personalizado para empresas, despachos y organizaciones.",
+    "filosofia": "Antes de proponer una herramienta, estudiamos cómo se relacionan las personas, la información y las decisiones. Así podemos diseñar un sistema que respete la forma de trabajar de tu equipo.",
+    "invitacion": "¿Qué tarea te gustaría simplificar? Describe cómo la resuelves hoy y qué resultado esperas.",
+    "red": "Visítanos en Facebook",
+    "tipo": "¿Qué necesitas?",
+    "opcion": "Quiero orientación",
+    "campo": "Describe tu proyecto",
+    "sugerencia": "Hoy mi equipo…",
+    "avisoRed": "Copia tu solicitud y pégala en un mensaje a nuestra página de Facebook. Tú decides cuándo enviarlo.",
+    "copiar": "Copiar solicitud",
+    "copiado": "Solicitud copiada. Ahora puedes pegarla en Facebook.",
+    "manual": "Selecciona y copia el texto para compartirlo en Facebook.",
+    "avisoCorreo": "Se abrirá tu aplicación de correo para que revises y envíes el mensaje.",
+    "enviar": "Abrir mi correo",
+    "volver": "Volver al inicio",
+    "tituloCasos": "Sistemas que hemos desarrollado",
+    "introCasos": "Cada proyecto parte de una forma concreta de trabajar. Podemos adaptar lo que ya desarrollamos o diseñar un sistema propio para tu organización.",
+    "verCasos": "Ver proyectos",
+    "cierreCasos": "¿Qué necesita tu equipo?"
+  },
+  "soluciones": [
+    {
+      "nombre": "Sistemas personalizados",
+      "resumen": "Reúne inventarios, expedientes y tareas en un sistema que sigue tus procesos.",
+      "pregunta": "¿Cuál es la última versión del inventario?",
+      "ejemplo": "Si cada sucursal lleva su propio archivo, una venta puede pasar inadvertida. Con un registro compartido, tu equipo consulta las existencias por sucursal y revisa qué movimiento cambió el saldo.",
+      "icono": "sistema"
+    },
+    {
+      "nombre": "Desarrollo web",
+      "resumen": "Presenta tus servicios o productos y facilita que tus clientes te pidan una cotización.",
+      "pregunta": "¿Tus clientes te piden el catálogo por mensaje?",
+      "ejemplo": "Una página con categorías, fichas y un acceso a cotizaciones permite comparar opciones y preguntar por el producto preciso. Tu equipo recibe consultas con más contexto.",
+      "icono": "web"
+    },
+    {
+      "nombre": "Automatización de procesos",
+      "resumen": "Aprovecha los datos que ya registras para generar reportes sin volver a capturarlos.",
+      "pregunta": "¿Cada cierre empieza copiando filas de Excel?",
+      "ejemplo": "Podemos definir contigo qué datos necesita el reporte y qué reglas deben cumplir. El sistema reúne los registros y señala los datos incompletos para que puedas revisarlos antes del cierre.",
+      "icono": "procesos"
+    }
+  ],
+  "pasos": [
+    {
+      "nombre": "Comprender",
+      "detalle": "Observamos cómo trabaja tu equipo y dónde se pierde tiempo."
+    },
+    {
+      "nombre": "Diseñar",
+      "detalle": "Trazamos el recorrido del usuario y acordamos qué funciones necesita."
+    },
+    {
+      "nombre": "Desarrollar",
+      "detalle": "Construimos las pantallas y aplicamos las reglas de tu negocio."
+    },
+    {
+      "nombre": "Validar",
+      "detalle": "Probamos casos reales contigo y ajustamos lo que haga falta."
+    },
+    {
+      "nombre": "Implementar",
+      "detalle": "Ponemos la solución en marcha y repasamos las tareas con tu equipo."
+    }
+  ],
+  "proyectos": [
+    {
+      "nombre": "Gestión de Obras",
+      "problema": "¿Cómo detectar un retraso entre varios frentes de obra y consultar la evidencia del día sin abrir cada reporte?",
+      "solucion": "Reunimos el avance físico, los contratos y la bitácora en un mismo sistema. Desde el resumen, el equipo compara lo programado con lo ejecutado y abre la ficha del frente que necesita atención.",
+      "limites": [
+        "512 MB de RAM",
+        "0,2 núcleos de CPU",
+        "5 GB de almacenamiento"
+      ],
+      "decisiones": [
+        {
+          "titulo": "Compresión de fotos y miniaturas",
+          "detalle": "Antes de subir cada evidencia, el navegador genera una copia JPEG de hasta 1600 px y una miniatura de hasta 320 px en su lado mayor. La galería muestra primero la miniatura. El original permanece en el dispositivo de quien tomó la foto."
+        },
+        {
+          "titulo": "Consultas con memoria y CPU limitadas",
+          "detalle": "El resumen consulta diez frentes por página. Las fichas y formularios se cargan al abrirlos. Configuramos un proceso con dos hilos y preparamos los archivos de estilos y JavaScript comprimidos durante la compilación para evitar repetir esa tarea en cada visita."
+        }
+      ],
+      "capturas": [
+        {
+          "archivo": "obras/resumen.png",
+          "titulo": "Resumen",
+          "alt": "Resumen de dirección con barras de avance real y programado para seis frentes y el mayor desfase."
+        },
+        {
+          "archivo": "obras/avance-web.png",
+          "titulo": "Avance",
+          "alt": "Ficha con la evolución semanal del avance, contratos e historial de cortes."
+        },
+        {
+          "archivo": "obras/registro-web.png",
+          "titulo": "Bitácora",
+          "alt": "Reporte diario de un frente de obra con miniatura de la evidencia fotográfica."
+        }
+      ],
+      "id": "gestion-de-obras",
+      "resumen": "Seguimiento de avances, contratos y fotografías de obra desde una sola bitácora.",
+      "area": "Construcción y supervisión"
+    },
+    {
+      "id": "nexo",
+      "nombre": "NEXO",
+      "area": "Contratos y almacén",
+      "resumen": "Control de contratos, movimientos de almacén y costos promedio con historial de cambios.",
+      "problema": "¿Cómo saber cuánto vale el inventario cuando un mismo artículo llega a distintos precios?",
+      "solucion": "Desarrollamos NEXO para consultar contratos y seguir cada movimiento del almacén. El equipo puede revisar qué entró, qué se entregó y cómo cambió el valor de las existencias.",
+      "decisiones": [
+        {
+          "titulo": "Contratos y convenios",
+          "detalle": "La ficha de cada contrato reúne proveedor, monto, vigencia y convenios modificatorios. Así se puede consultar qué condiciones cambiaron y a qué contrato corresponden."
+        },
+        {
+          "titulo": "Precio promedio ponderado",
+          "detalle": "El sistema toma en cuenta el precio y la cantidad de cada entrada. El historial por artículo muestra el costo promedio, las unidades disponibles y su valor después de cada movimiento."
+        },
+        {
+          "titulo": "Ajustes y auditoría",
+          "detalle": "Cuando el conteo físico difiere del registro, el responsable puede justificar un ajuste. La bitácora permite consultar quién hizo el cambio, cuándo y qué valores se modificaron."
+        },
+        {
+          "titulo": "Interfaz de firma electrónica",
+          "detalle": "Diseñamos el paso de firma dentro de la autorización y entrega de materiales. La validación de certificados requiere integrar el servicio de firma correspondiente."
+        }
+      ],
+      "capturas": [
+        {
+          "archivo": "nexo/contratos.png",
+          "titulo": "Contratos",
+          "alt": "Listado de contratos con vigencias, proveedores, montos y estado."
+        },
+        {
+          "archivo": "nexo/kardex.png",
+          "titulo": "Kardex",
+          "alt": "Movimientos de un artículo con precio promedio, existencias y saldo valuado."
+        },
+        {
+          "archivo": "nexo/auditoria.png",
+          "titulo": "Auditoría",
+          "alt": "Bitácora con fecha, usuario, operación y detalle de cada cambio."
+        }
+      ]
+    }
+  ]
+}

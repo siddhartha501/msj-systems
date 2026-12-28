@@ -1,0 +1,6 @@
+node_modules/
+qa/
+dist/
+
+MSJ-Systems/
+*.zip
