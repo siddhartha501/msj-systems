@@ -15,7 +15,7 @@ function required(obj, fields, path) {
       throw Error('Falta texto en contenido.json → '+path+'.'+key)
   }
 }
-required(empresa,['nombre','facebook','titulo','descripcion'],'empresa')
+required(empresa,['correo','whatsapp','nombre','facebook','titulo','descripcion'],'empresa')
 if(!/^https:\/\/(www\.)?facebook\.com\//i.test(empresa.facebook))
   throw Error('Revisa empresa.facebook en contenido.json')
 for(const [key,items,fields] of [
@@ -29,7 +29,7 @@ for(const [key,items,fields] of [
     throw Error('Revisa la lista '+key+' en contenido.json')
   items.forEach((item,i)=>required(item,fields,key+'['+i+']'))
 }
-required(textos,['avisoCorreo','avisoRed','copiar','enviar','consulta',...Object.keys(textos)],'textos')
+required(textos,['consulta',...Object.keys(textos)],'textos')
 
 const ids = new Set()
 for (const p of [...soluciones,...proyectos]) {

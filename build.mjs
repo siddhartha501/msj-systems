@@ -1,4 +1,3 @@
-import { preview } from './src/miniaturas.mjs'
 import { portfolio } from './src/portafolio.mjs'
 import { mkdir, copyFile, writeFile, readFile, rm } from 'node:fs/promises'
 import sharp from 'sharp'
@@ -8,6 +7,7 @@ import { publicos, valores, empresa, textos, proyectos, soluciones, pasos, anima
 import iconos from './src/iconos.json' with {type:'json'}
 
 const { nombre, titulo, descripcion, correo, url } = empresa
+if(!/^[1-9]\d{7,14}$/.test(empresa.whatsapp)) throw Error('Revisa el número internacional de WhatsApp')
 if (correo && !/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(correo)) throw Error('Revisa el correo')
 if (url && (!/^https:\/\/[\w.-]+\/(?:[\w.-]+\/)*$/.test(url) || new URL(url).href !== url)) throw Error('Usa la raíz HTTPS terminada en /')
 await mkdir('dist/media', { recursive: true })
@@ -79,7 +79,7 @@ const content = {
     `<div role="group" aria-labelledby="grupo-${i}"><p class="label group-title" id="grupo-${i}">${escape(grupo)}</p>
     <div class="services">${items.map(s=>`<article class="service" id="${s.id}">
     <svg aria-hidden="true" viewBox="0 0 58 58"><g class="glyph ${s.icono}" transform="translate(5 5)">${(iconos[s.icono] || iconos.sistema).map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</g><g class="pieces" stroke="none">${servicePieces()}</g></svg>
-    ${preview(s.id)}<h3>${escape(s.nombre)}</h3><p class="pain">${escape(s.problema)}</p><p>${escape(s.resumen)}</p>
+    <h3>${escape(s.nombre)}</h3><p class="pain">${escape(s.problema)}</p><p>${escape(s.resumen)}</p>
     <a href="#contacto" data-solution="${escape(s.nombre)}">${escape(s.cta)}</a></article>`).join('')}</div></div>`).join(''),
   perfiles: publicos.map((p,i)=>`<details name="perfiles" class="profile"${i===0?' open':''}>
     <summary>${escape(p.nombre)}<span class="plus" aria-hidden="true"></span></summary>
@@ -97,9 +97,7 @@ const content = {
     </div></section>` : '', 
   consultas: escape(JSON.stringify(proyectos.map(({id,servicio,mensaje})=>({id,servicio,mensaje})))),
   opciones: soluciones.map(s=>`<option data-id="${s.id}">${escape(s.nombre)}</option>`).join(''),
-  canal: correo ? `<a href="mailto:${correo}">${correo}</a>` : '',
-  aviso: escape(correo ? textos.avisoCorreo : textos.avisoRed),
-  accion: escape(correo ? textos.enviar : textos.copiar)
+  telefono: empresa.whatsapp.replace(/^52(\d{2})(\d{4})(\d{4})$/, '+52 $1 $2 $3')
 }
 const template = await readFile('src/index.html','utf8')
 function render(html,values){

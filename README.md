@@ -43,10 +43,10 @@ El JSON se incorpora al HTML al compilar. Funciona sin peticiones de datos y sin
 ## Antes de publicar
 
 1. Confirmar el alcance de automatización de reportes y los cinco pasos propuestos. Si cambia la oferta, ajustar soluciones y pasos.
-2. Completar empresa.correo con el buzón comercial autorizado. Mientras esté vacío, se ofrece copiar la solicitud para pegarla en Facebook. Si el navegador impide usar el portapapeles, se muestra texto seleccionable. Confirmar que el perfil permite mensajes antes de publicar. Al configurarlo, aparece la dirección y se prepara un enlace mailto. El visitante necesita una aplicación de correo configurada y debe confirmar el envío. Verificar la recepción desde una cuenta de prueba autorizada. No hay servidor de envío.
+2. Mantener empresa.correo y empresa.whatsapp en contenido.json. Usar el número internacional solo con dígitos. Ambos canales preparan la solicitud y el visitante confirma el envío en su aplicación.
 3. La URL de Pages confirmada es https://siddhartha501.github.io/msj-systems/. Si cambia el alojamiento, actualizar empresa.url y verificar las rutas públicas de dist/media en build.mjs.
 4. Para añadir un caso, duplica el objeto de Gestión de Obras en proyectos. Usa un id único en minúsculas con guiones, una categoría en area y una frase breve en resumen. El generador crea automáticamente la ficha en portada y el caso en [Proyectos](dist/proyectos.html). Cambia nombre, problema, solucion, stack, entrega, restriccion, limites y decisiones. Guarda imágenes revisadas en assets dentro de una carpeta del proyecto y actualiza capturas con archivo relativo a assets, titulo y alt. Usa nombres simples sin espacios. Los archivos de captura permanecen fuera de la portada. El compilador genera WebP sin pérdida. Para retirar un caso del alojamiento, elimina también del servidor sus imágenes obsoletas. Incluir únicamente textos autorizados y sin información confidencial. Un arreglo vacío omite la sección completa.
-5. Ejecutar `npm.cmd test` y revisar la salida. La prueba del portapapeles solo se ejecuta sin correo. Revisar manualmente el correo y enlaces del dominio cuando existan.
+5. Ejecutar `npm.cmd test` y revisar la salida. La prueba de WhatsApp intercepta el enlace sin enviar mensajes. Revisar manualmente el correo y enlaces del dominio cuando existan.
 
 ## Despliegue autorizado
 

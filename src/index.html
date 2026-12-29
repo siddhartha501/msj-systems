@@ -19,7 +19,13 @@
 </head>
 <body id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<svg class="symbols" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol></svg>
+<svg class="symbols" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+  <symbol id="mail-symbol" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6l9 7 9-7"/></symbol>
+  <symbol id="wa-symbol" viewBox="0 0 24 24">
+    <path fill-rule="evenodd" d="M12 1a10.9 10.9 0 0 0-9.46 16.35L1 23l5.8-1.51A10.95 10.95 0 1 0 12 1Zm0 1.9a9.05 9.05 0 1 1-4.62 16.83l-.34-.2-3.37.88.9-3.28-.22-.36A9.05 9.05 0 0 1 12 2.9Z"/>
+    <path d="M8.3 6.7c-.4 0-.7.1-1 .5-.5.5-1.1 1.2-1.1 2.5 0 1.4 1 2.9 2 4.1 1.7 2 3.4 3.1 5.9 3.8 1.2.3 2.4-.1 3.2-.8.4-.4.7-1.6.5-2-.1-.2-2.5-1.4-2.8-1.4-.3-.1-.5 0-.7.3l-1 1.2c-.2.2-.4.2-.7.1a8.3 8.3 0 0 1-3.7-3.3c-.2-.3-.1-.5.1-.7l.8-1c.1-.2.1-.4 0-.7l-1-2.3c-.1-.3-.3-.3-.5-.3Z"/>
+  </symbol>
+</svg>
 <header class="dark">
   <div class="wrap bar">
     <a href="#inicio" class="brand" aria-label="{{nombre}}, volver al inicio"><img src="media/MSJ-Principal-Blanco.svg" width="142" height="70" alt="{{nombre}}"></a>
@@ -29,10 +35,12 @@
       {{proyectosNav}}
       <a href="#metodologia">{{metodologia}}</a>
       <a href="#nosotros">{{nosotros}}</a>
+      <a href="mailto:{{correo}}" class="nav-email"><svg aria-hidden="true"><use href="#mail-symbol"/></svg>Correo</a>
     </nav>
     <a class="button outline" href="#contacto">Cotizar</a>
   </div>
 </header>
+<aside aria-label="Contacto rápido"><a class="wa-float" href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener noreferrer" aria-label="Abrir chat de WhatsApp con MSJ Systems en otra pestaña"><svg aria-hidden="true" class="wa-icon"><use href="#wa-symbol"/></svg><span>WhatsApp</span></a></aside>
 <main id="contenido">
   <section class="hero dark" aria-labelledby="title">
     <img class="hero-photo" alt="" width="1200" height="800" fetchpriority="high" src="media/foto-portada.webp">
@@ -105,10 +113,14 @@
   <section class="wrap split block" id="contacto">
     <div>
       <p class="label">{{contacto}}</p><h2>{{principal}}</h2>
-      <p>{{invitacion}}</p>{{canal}}
-      <a class="social" href="{{facebook}}" target="_blank" rel="noopener noreferrer">{{red}} <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p>{{invitacion}}</p>
+      <div class="direct">
+        <a href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="wa-icon"><use href="#wa-symbol"/></svg><span><strong>Escríbenos por WhatsApp</strong>{{telefono}}</span></a>
+        <a href="mailto:{{correo}}"><svg aria-hidden="true"><use href="#mail-symbol"/></svg><span><strong>Envíanos un correo</strong>{{correo}}</span></a>
+      </div>
     </div>
-    <form data-email="{{correo}}" data-cases="{{consultas}}" hidden>
+    <form data-whatsapp="{{whatsapp}}" data-email="{{correo}}" data-cases="{{consultas}}" hidden>
+      <h3>Prepara tu cotización</h3>
       <label>{{tipo}}
         <select name="tipo"><option>{{opcion}}</option>{{opciones}}</select>
       </label>
@@ -116,18 +128,14 @@
         <textarea name="proyecto" required rows="4" maxlength="950" placeholder="{{sugerencia}}"></textarea>
       </label>
       <a class="privacy-link" href="#privacidad">Aviso de privacidad</a>
-      <p id="aviso">{{aviso}}</p>
-      <button class="button" aria-describedby="aviso">{{accion}}</button>
-      <div class="feedback" hidden>
-        <p role="status" data-ok="{{copiado}}" data-manual="{{manual}}"></p>
-        <textarea readonly rows="4" aria-label="Solicitud para copiar" hidden></textarea>
-        <a class="button" href="{{facebook}}" target="_blank" rel="noopener noreferrer">{{pasoFinal}}</a>
+      <div class="channels">
+        <button type="submit" class="button" value="wa"><svg aria-hidden="true" class="wa-icon"><use href="#wa-symbol"/></svg>Abrir WhatsApp</button>
+        <button type="submit" class="button mail" value="email"><svg aria-hidden="true"><use href="#mail-symbol"/></svg>Abrir correo</button>
       </div>
     </form>
-    <noscript>Puedes comunicarte directamente desde el enlace a Facebook.</noscript>
     <details id="privacidad">
       <summary>Aviso de privacidad del formulario<span class="plus" aria-hidden="true"></span></summary>
-      <p>El texto que escribes se prepara en tu dispositivo. Este sitio no lo guarda ni lo transmite a MSJ Systems. Al copiarlo, queda en tu portapapeles. Si envías el mensaje por Facebook o correo, ese servicio procesa los datos según sus propias condiciones. Evita incluir contraseñas, datos personales de terceros o documentos confidenciales.</p>
+      <p>El formulario prepara tu solicitud en este dispositivo. Al elegir WhatsApp o correo, compartes el texto con esa aplicación para revisarlo y enviarlo. MSJ Systems lo recibe cuando confirmas el envío. Este sitio no almacena tus respuestas. Evita incluir contraseñas, datos personales de terceros o documentos confidenciales.</p>
     </details>
   </section>
 </main>
@@ -142,7 +150,9 @@
       <a href="{{base}}#nosotros">{{nosotros}}</a>
       <a href="{{base}}#contacto">{{contacto}}</a>
     </div>
+    <div class="footer-contact"><a href="https://wa.me/{{whatsapp}}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="wa-icon"><use href="#wa-symbol"/></svg>WhatsApp</a><a href="mailto:{{correo}}"><svg aria-hidden="true"><use href="#mail-symbol"/></svg>Correo</a>
     <a href="{{facebook}}" target="_blank" rel="noopener noreferrer">Facebook <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
     <a href="#inicio">{{volver}} <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
 </footer>

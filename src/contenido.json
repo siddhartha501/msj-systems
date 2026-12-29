@@ -1,11 +1,12 @@
 {
   "empresa": {
     "nombre": "MSJ Systems",
-    "correo": "",
+    "correo": "rafaelsiddhartha.racam@gmail.com",
     "url": "https://siddhartha501.github.io/msj-systems/",
     "titulo": "Sistemas a medida y desarrollo web personalizado",
     "descripcion": "Diseñamos y desarrollamos páginas web, sistemas personalizados y soluciones digitales adaptadas a las necesidades de cada negocio.",
-    "facebook": "https://www.facebook.com/profile.php?id=61598081524772"
+    "facebook": "https://www.facebook.com/profile.php?id=61598081524772",
+    "whatsapp": "525577410126"
   },
   "animacion": {
     "automatica": true,
@@ -35,18 +36,11 @@
     "identidad": "Lo que te entregamos",
     "equipo": "En MSJ Systems entregamos tu página o sistema en funcionamiento, junto con una guía para las tareas diarias de tu equipo.",
     "filosofia": "La tecnología debe simplificar el trabajo, no complicarlo.",
-    "invitacion": "Para pedir una cotización, describe qué quieres lograr, quién usará la solución y cuándo la necesitas. Si todavía tienes dudas, elige «Quiero orientación».",
-    "red": "Contactar a MSJ Systems en Facebook",
+    "invitacion": "Cuéntanos qué quieres lograr y para cuándo lo necesitas. Si aún no sabes por dónde empezar, podemos orientarte.",
     "tipo": "¿Qué necesitas?",
     "opcion": "Quiero orientación",
     "campo": "Describe tu proyecto",
     "sugerencia": "Por ejemplo, ayer aceptamos dos pedidos para la última pieza disponible…",
-    "avisoRed": "Copia tu solicitud y pégala en un mensaje de Facebook para enviarla a MSJ Systems.",
-    "copiar": "Copiar solicitud para Facebook",
-    "copiado": "Solicitud copiada. Abre Facebook, pega el texto en un mensaje y envíalo.",
-    "manual": "Selecciona y copia el texto para compartirlo en Facebook.",
-    "avisoCorreo": "Se abrirá tu aplicación de correo para que revises y envíes el mensaje.",
-    "enviar": "Abrir mi correo",
     "volver": "Volver al inicio",
     "tituloCasos": "Proyectos que nuestros clientes ya utilizan",
     "introCasos": "Desde nuestra primera automatización de multas hasta los sistemas de gestión y las invitaciones digitales, cada proyecto responde a una necesidad real. Las capturas y simulaciones usan datos de ejemplo para proteger la privacidad de nuestros clientes.",
@@ -61,8 +55,7 @@
     "etapas": "Tecnología para cada etapa de tu negocio",
     "alcance": "Desarrollamos soluciones adaptadas a las necesidades de cada organización, independientemente de su tamaño o sector.",
     "cotizar": "Pedir una cotización",
-    "orientacion": "Pedir orientación para mi proyecto",
-    "pasoFinal": "Abrir Facebook para enviar mi solicitud"
+    "orientacion": "Pedir orientación para mi proyecto"
   },
   "soluciones": [
     {
