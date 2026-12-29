@@ -31,7 +31,7 @@
     "oferta": "¿Qué quieres mejorar en tu negocio?",
     "consulta": "Consultar sobre esta solución",
     "proceso": "Así trabajamos contigo",
-    "enfoque": "Imagina que un cliente hace un pedido y tu equipo tiene que confirmar si hay existencias. Así convertimos esa tarea en una función del sistema.",
+    "enfoque": "Imagina que vendes cerámica en tu tienda y por internet. Queda una sola taza y dos personas quieren comprarla. ¿Cómo evitas venderla dos veces? Así diseñamos esa función contigo.",
     "identidad": "Lo que te entregamos",
     "equipo": "En MSJ Systems entregamos tu página o sistema en funcionamiento, junto con una guía para las tareas diarias de tu equipo.",
     "filosofia": "La tecnología debe simplificar el trabajo, no complicarlo.",
@@ -334,7 +334,8 @@
         "texto": "CRM",
         "destino": "crm"
       },
-      "fin": " puedes dar seguimiento a cada cotización."
+      "fin": " puedes dar seguimiento a cada cotización.",
+      "foto": "comercio"
     },
     {
       "nombre": "Negocios y comercios",
@@ -348,7 +349,8 @@
         "texto": "sistema de gestión",
         "destino": "gestion"
       },
-      "fin": " descuenta cada venta del inventario que compartes con tu local."
+      "fin": " descuenta cada venta del inventario que compartes con tu local.",
+      "foto": "tienda"
     },
     {
       "nombre": "Profesionistas y despachos",
@@ -362,7 +364,8 @@
         "texto": "automatizar los documentos",
         "destino": "automatizacion"
       },
-      "fin": " de cada consulta con los datos que ya registraste."
+      "fin": " de cada consulta con los datos que ya registraste.",
+      "foto": "despacho"
     },
     {
       "nombre": "Empresas y organizaciones",
@@ -376,7 +379,8 @@
         "texto": "tablero de indicadores",
         "destino": "indicadores"
       },
-      "fin": " puedes comparar resultados y detectar dónde hace falta intervenir."
+      "fin": " puedes comparar resultados y detectar dónde hace falta intervenir.",
+      "foto": "empresa"
     }
   ]
 }

@@ -7,3 +7,5 @@ dist/media/*
 
 MSJ-Systems/
 *.zip
+
+!dist/media/foto-*.webp

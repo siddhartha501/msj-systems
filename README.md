@@ -71,3 +71,5 @@ El inicio presenta la oferta, agrupa las soluciones por necesidad, muestra los p
 ## Perfiles y galería vertical
 
 En `src/contenido.json`, cada perfil de `publicos` combina tres fragmentos de texto con dos enlaces. En `primero` y `segundo`, usa `texto` para las palabras visibles y `destino` para el identificador del servicio. Para una galería de celular usa `vertical: true` en la ficha. Las capturas de la invitación en `assets/invitacion` muestran datos de ejemplo. Conserva fuera del sitio los enlaces de acceso individual, nombres reales, pases QR y datos bancarios.
+
+Las fotos ilustrativas se guardan como WebP en `assets/fotos`. El campo `foto` de cada perfil contiene el nombre del archivo sin extensión. La portada usa `portada.webp` y Metodología usa `proceso.webp`. Los degradados y el encuadre se ajustan en `src/site.css`. Las imágenes generadas son ilustrativas y se mantienen separadas de los casos reales.

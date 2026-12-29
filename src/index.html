@@ -35,6 +35,7 @@
 </header>
 <main id="contenido">
   <section class="hero dark" aria-labelledby="title">
+    <img class="hero-photo" alt="" width="1200" height="800" fetchpriority="high" src="media/foto-portada.webp">
     <div class="wrap stage">
       <div class="pitch">
         <h1 id="title">{{titular}} <span>{{destacado}}</span></h1>
@@ -53,7 +54,7 @@
     </div>
   </section>
   <section class="wrap block audience" id="etapas" aria-labelledby="etapas-title">
-    <div><h2 id="etapas-title">{{etapas}}</h2><p>{{alcance}}</p></div>
+    <div class="audience-title"><h2 id="etapas-title">{{etapas}}</h2><p>{{alcance}}</p></div>
     <div class="profiles">{{perfiles}}</div>
   </section>
   <section id="soluciones" class="tint block">
@@ -67,8 +68,8 @@
   <section class="tint block" id="metodologia" aria-labelledby="proceso">
     <div class="wrap">
     <div class="method-heading">
-      <div><p class="label">{{metodologia}}</p><h2 id="proceso">{{proceso}}</h2></div>
-      <p>{{enfoque}}</p>
+      <div><p class="label">{{metodologia}}</p><h2 id="proceso">{{proceso}}</h2><p>{{enfoque}}</p></div>
+      <img class="story-photo" src="media/foto-proceso.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Dos personas comparan el boceto de un catálogo de cerámica con la tienda en pantalla.">
     </div>
     <ol class="process" role="list">{{pasos}}</ol>
     <div class="delivery">

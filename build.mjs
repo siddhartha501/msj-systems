@@ -1,3 +1,4 @@
+import { preview } from './src/miniaturas.mjs'
 import { portfolio } from './src/portafolio.mjs'
 import { mkdir, copyFile, writeFile, readFile, rm } from 'node:fs/promises'
 import sharp from 'sharp'
@@ -11,6 +12,10 @@ if (correo && !/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(correo)) throw Error('Revis
 if (url && (!/^https:\/\/[\w.-]+\/(?:[\w.-]+\/)*$/.test(url) || new URL(url).href !== url)) throw Error('Usa la raíz HTTPS terminada en /')
 await mkdir('dist/media', { recursive: true })
 const media = 'dist/media/'
+for(const foto of ['portada','proceso',...publicos.map(p=>p.foto)]) {
+  if(!/^[a-z0-9-]+$/.test(foto)) throw Error('Nombre de foto inválido')
+  await copyFile('assets/fotos/'+foto+'.webp',media+'foto-'+foto+'.webp')
+}
 for (const file of ['02_SVG/MSJ-Monograma-Blanco.svg','02_SVG/MSJ-Monograma-Color.svg','02_SVG/MSJ-Principal-Blanco.svg',
   '05_Web/favicon.ico','05_Web/favicon.svg','05_Web/favicon-180.png','07_Montserrat/OFL.txt']) {
   await copyFile('MSJ-Systems/'+file, media+file.split('/')[1])
@@ -74,12 +79,12 @@ const content = {
     `<div role="group" aria-labelledby="grupo-${i}"><p class="label group-title" id="grupo-${i}">${escape(grupo)}</p>
     <div class="services">${items.map(s=>`<article class="service" id="${s.id}">
     <svg aria-hidden="true" viewBox="0 0 58 58"><g class="glyph ${s.icono}" transform="translate(5 5)">${(iconos[s.icono] || iconos.sistema).map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</g><g class="pieces" stroke="none">${servicePieces()}</g></svg>
-    <h3>${escape(s.nombre)}</h3><p class="pain">${escape(s.problema)}</p><p>${escape(s.resumen)}</p>
+    ${preview(s.id)}<h3>${escape(s.nombre)}</h3><p class="pain">${escape(s.problema)}</p><p>${escape(s.resumen)}</p>
     <a href="#contacto" data-solution="${escape(s.nombre)}">${escape(s.cta)} ↗</a></article>`).join('')}</div></div>`).join(''),
-  perfiles: publicos.map((p,i)=>`<details class="profile"${i===0?' open':''}>
+  perfiles: publicos.map((p,i)=>`<details name="perfiles" class="profile"${i===0?' open':''}>
     <summary>${escape(p.nombre)}<span class="plus" aria-hidden="true"></span></summary>
     <div><p>${escape(p.inicio)}${serviceLink(p.primero)}${escape(p.medio)}${serviceLink(p.segundo)}${escape(p.fin)}</p></div>
-  </details>`).join(''),
+  </details><img class="profile-photo" alt="" width="1200" height="800" loading="lazy" decoding="async" src="media/foto-${p.foto}.webp">`).join(''),
   listaValores: valores.map(v=>`<div><dt>${escape(v.nombre)}</dt><dd>${escape(v.detalle)}</dd></div>`).join(''),
   nombresValores: escape(valores.map(v=>v.nombre).join(' · ')),
   pasos: pasos.map(({nombre,detalle},i)=>`<li style="--step:${i}">${mark(i/(pasos.length-1 || 1))}

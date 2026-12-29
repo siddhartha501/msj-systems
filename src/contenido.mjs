@@ -20,7 +20,7 @@ if(!/^https:\/\/(www\.)?facebook\.com\//i.test(empresa.facebook))
   throw Error('Revisa empresa.facebook en contenido.json')
 for(const [key,items,fields] of [
   ['soluciones',soluciones,['id','grupo','nombre','problema','resumen','cta']],
-  ['publicos',publicos,['nombre','inicio','medio','fin']],
+  ['publicos',publicos,['nombre','inicio','medio','fin','foto']],
   ['valores',valores,['nombre','detalle']],
   ['pasos',pasos,['nombre','detalle']],
   ['proyectos',proyectos,['id','nombre','resumen','problema','solucion','stack','estado','entrega','restriccion']]
