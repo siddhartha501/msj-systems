@@ -25,6 +25,7 @@ document.addEventListener('click', e => {
   if (!nav.hidden && mobile.matches && !menu.contains(e.target)) toggleMenu(false)
   const service = e.target.closest('[data-solution]')
   if (service && form) {
+    if (form.elements.proyecto.value === initialMessage) form.elements.proyecto.value = ""
     form.elements.tipo.value = service.dataset.solution
     form.dispatchEvent(new Event('input'))
   }
@@ -35,9 +36,20 @@ document.addEventListener('focusin', e => {
 })
 
 const form = document.querySelector('#contacto form')
+let initialMessage = ""
 if (form) {
 const project = form.elements.proyecto
 form.hidden = false
+const caseId = new URLSearchParams(location.search).get('proyecto')
+const selected = JSON.parse(form.dataset.cases).find(item=>item.id===caseId)
+if (selected && !project.value) {
+  const option = Array.from(form.elements.tipo.options).find(o=>o.dataset.id===selected.servicio)
+  if(option) option.selected = true
+  project.value = initialMessage = selected.mensaje
+}
+form.elements.tipo.addEventListener('change',()=>{
+  if(project.value === initialMessage) project.value = ''
+})
 project.oninput = () => project.setCustomValidity(project.value.trim() ? '' : 'Describe tu proyecto.')
 form.onsubmit = async event => {
   event.preventDefault()
@@ -56,6 +68,7 @@ form.onsubmit = async event => {
   try {
     await navigator.clipboard.writeText(message)
     status.textContent = status.dataset.ok
+    feedback.querySelector('a').focus()
   } catch {
     status.textContent = status.dataset.manual
     fallback.hidden = false
@@ -275,4 +288,31 @@ for(const panel of document.querySelectorAll('[data-demo]')){
   if(!Object.hasOwn(simulations,key)) continue
   simulations[key](panel)
   panel.hidden = false
+}
+
+for(const calculator of document.querySelectorAll('.estimate')){
+  const fields = Array.from(calculator.querySelectorAll('input'))
+  const result = calculator.querySelector('output')
+  const duration = seconds => {
+    const n = Math.round(Math.abs(seconds))
+    return [Math.floor(n/3600)+' h',Math.floor(n%3600/60)+' min',n%60+' s'].filter(v=>!v.startsWith('0 ')).join(' ') || '0 s'
+  }
+  function update(){
+    if(fields.some(field=>!field.validity.valid)){
+      result.textContent='Revisa el volumen y los tiempos del ejemplo.'
+      return
+    }
+    const [volume,before,after] = fields.map(field=>field.valueAsNumber)
+    const delta = volume*(before-after)
+    const label = Math.round(Math.abs(delta))===0 ? 'Sin cambio estimado' :
+      delta>0 ? 'Ahorro estimado de '+duration(delta) : 'Trabajo adicional estimado de '+duration(delta)
+    result.textContent=label+' · De '+duration(volume*before)+' a '+duration(volume*after)
+  }
+  calculator.addEventListener('input',update)
+  calculator.querySelector('button').onclick=()=>{
+    fields.forEach(field=>field.value=field.defaultValue)
+    update()
+  }
+  update()
+  calculator.hidden=false
 }
