@@ -80,7 +80,7 @@ const content = {
     <div class="services">${items.map(s=>`<article class="service" id="${s.id}">
     <svg aria-hidden="true" viewBox="0 0 58 58"><g class="glyph ${s.icono}" transform="translate(5 5)">${(iconos[s.icono] || iconos.sistema).map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</g><g class="pieces" stroke="none">${servicePieces()}</g></svg>
     ${preview(s.id)}<h3>${escape(s.nombre)}</h3><p class="pain">${escape(s.problema)}</p><p>${escape(s.resumen)}</p>
-    <a href="#contacto" data-solution="${escape(s.nombre)}">${escape(s.cta)} ↗</a></article>`).join('')}</div></div>`).join(''),
+    <a href="#contacto" data-solution="${escape(s.nombre)}">${escape(s.cta)}</a></article>`).join('')}</div></div>`).join(''),
   perfiles: publicos.map((p,i)=>`<details name="perfiles" class="profile"${i===0?' open':''}>
     <summary>${escape(p.nombre)}<span class="plus" aria-hidden="true"></span></summary>
     <div><p>${escape(p.inicio)}${serviceLink(p.primero)}${escape(p.medio)}${serviceLink(p.segundo)}${escape(p.fin)}</p></div>
@@ -95,7 +95,8 @@ const content = {
     <div><p class="label">${escape(textos.portafolio)}</p><h2>${escape(textos.pruebas)}</h2><a href="proyectos.html">${escape(textos.verCasos)} →</a></div>
     ${proyectos.map(p=>`<a class="teaser" href="proyectos.html#${p.id}"><span class="case-status">${escape(p.estado)}</span><h3>${escape(p.nombre)} <span aria-hidden="true">↗</span></h3><p>${escape(p.resumen)}</p></a>`).join('')}
     </div></section>` : '', 
-  opciones: soluciones.map(s=>'<option>'+escape(s.nombre)+'</option>').join(''),
+  consultas: escape(JSON.stringify(proyectos.map(({id,servicio,mensaje})=>({id,servicio,mensaje})))),
+  opciones: soluciones.map(s=>`<option data-id="${s.id}">${escape(s.nombre)}</option>`).join(''),
   canal: correo ? `<a href="mailto:${correo}">${correo}</a>` : '',
   aviso: escape(correo ? textos.avisoCorreo : textos.avisoRed),
   accion: escape(correo ? textos.enviar : textos.copiar)

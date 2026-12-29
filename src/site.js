@@ -25,6 +25,7 @@ document.addEventListener('click', e => {
   if (!nav.hidden && mobile.matches && !menu.contains(e.target)) toggleMenu(false)
   const service = e.target.closest('[data-solution]')
   if (service && form) {
+    if (form.elements.proyecto.value === initialMessage) form.elements.proyecto.value = ""
     form.elements.tipo.value = service.dataset.solution
     form.dispatchEvent(new Event('input'))
   }
@@ -35,9 +36,20 @@ document.addEventListener('focusin', e => {
 })
 
 const form = document.querySelector('#contacto form')
+let initialMessage = ""
 if (form) {
 const project = form.elements.proyecto
 form.hidden = false
+const caseId = new URLSearchParams(location.search).get('proyecto')
+const selected = JSON.parse(form.dataset.cases).find(item=>item.id===caseId)
+if (selected && !project.value) {
+  const option = Array.from(form.elements.tipo.options).find(o=>o.dataset.id===selected.servicio)
+  if(option) option.selected = true
+  project.value = initialMessage = selected.mensaje
+}
+form.elements.tipo.addEventListener('change',()=>{
+  if(project.value === initialMessage) project.value = ''
+})
 project.oninput = () => project.setCustomValidity(project.value.trim() ? '' : 'Describe tu proyecto.')
 form.onsubmit = async event => {
   event.preventDefault()
@@ -56,6 +68,7 @@ form.onsubmit = async event => {
   try {
     await navigator.clipboard.writeText(message)
     status.textContent = status.dataset.ok
+    feedback.querySelector('a').focus()
   } catch {
     status.textContent = status.dataset.manual
     fallback.hidden = false

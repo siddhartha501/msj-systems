@@ -30,7 +30,7 @@
       <a href="#metodologia">{{metodologia}}</a>
       <a href="#nosotros">{{nosotros}}</a>
     </nav>
-    <a class="button outline" href="#contacto">{{contacto}} <svg aria-hidden="true" class="diagonal"><use href="#arrow"/></svg></a>
+    <a class="button outline" href="#contacto">Cotizar</a>
   </div>
 </header>
 <main id="contenido">
@@ -41,7 +41,7 @@
         <h1 id="title">{{titular}} <span>{{destacado}}</span></h1>
         <p class="intro">{{presentacion}}</p>
         <div class="actions">
-          <a class="button" href="#contacto">{{principal}} <svg aria-hidden="true" class="diagonal"><use href="#arrow"/></svg></a>
+          <a class="button" href="#contacto">{{cotizar}}</a>
           <a href="#soluciones">{{secundaria}} <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -74,7 +74,8 @@
     <ol class="process" role="list">{{pasos}}</ol>
     <div class="delivery">
       <h3>{{identidad}}</h3>
-      <div><p>{{equipo}}</p><p>{{documentacion}}</p></div>
+      <div><p>{{equipo}}</p><p>{{documentacion}}</p>
+        <a class="advice" href="#contacto" data-solution="{{opcion}}">{{orientacion}}</a></div>
     </div>
     </div>
   </section>
@@ -107,7 +108,7 @@
       <p>{{invitacion}}</p>{{canal}}
       <a class="social" href="{{facebook}}" target="_blank" rel="noopener noreferrer">{{red}} <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
-    <form data-email="{{correo}}" hidden>
+    <form data-email="{{correo}}" data-cases="{{consultas}}" hidden>
       <label>{{tipo}}
         <select name="tipo"><option>{{opcion}}</option>{{opciones}}</select>
       </label>
@@ -116,11 +117,11 @@
       </label>
       <a class="privacy-link" href="#privacidad">Aviso de privacidad</a>
       <p id="aviso">{{aviso}}</p>
-      <button class="button" aria-describedby="aviso">{{accion}} <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="button" aria-describedby="aviso">{{accion}}</button>
       <div class="feedback" hidden>
         <p role="status" data-ok="{{copiado}}" data-manual="{{manual}}"></p>
         <textarea readonly rows="4" aria-label="Solicitud para copiar" hidden></textarea>
-        <a href="{{facebook}}" target="_blank" rel="noopener noreferrer">{{red}} ↗</a>
+        <a class="button" href="{{facebook}}" target="_blank" rel="noopener noreferrer">{{pasoFinal}}</a>
       </div>
     </form>
     <noscript>Puedes comunicarte directamente desde el enlace a Facebook.</noscript>

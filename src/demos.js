@@ -59,3 +59,30 @@ for(const panel of document.querySelectorAll('[data-demo]')){
   simulations[key](panel)
   panel.hidden = false
 }
+
+for(const calculator of document.querySelectorAll('.estimate')){
+  const fields = Array.from(calculator.querySelectorAll('input'))
+  const result = calculator.querySelector('output')
+  const duration = seconds => {
+    const n = Math.round(Math.abs(seconds))
+    return [Math.floor(n/3600)+' h',Math.floor(n%3600/60)+' min',n%60+' s'].filter(v=>!v.startsWith('0 ')).join(' ') || '0 s'
+  }
+  function update(){
+    if(fields.some(field=>!field.validity.valid)){
+      result.textContent='Revisa el volumen y los tiempos del ejemplo.'
+      return
+    }
+    const [volume,before,after] = fields.map(field=>field.valueAsNumber)
+    const delta = volume*(before-after)
+    const label = Math.round(Math.abs(delta))===0 ? 'Sin cambio estimado' :
+      delta>0 ? 'Ahorro estimado de '+duration(delta) : 'Trabajo adicional estimado de '+duration(delta)
+    result.textContent=label+' · De '+duration(volume*before)+' a '+duration(volume*after)
+  }
+  calculator.addEventListener('input',update)
+  calculator.querySelector('button').onclick=()=>{
+    fields.forEach(field=>field.value=field.defaultValue)
+    update()
+  }
+  update()
+  calculator.hidden=false
+}

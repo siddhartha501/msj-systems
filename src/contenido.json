@@ -23,7 +23,7 @@
     "titular": "Sistemas y páginas web",
     "destacado": "a tu medida.",
     "presentacion": "En MSJ Systems creamos desde páginas sencillas para atraer clientes hasta sistemas complejos para coordinar ventas, inventarios y proyectos.",
-    "principal": "Cuéntanos tu proyecto",
+    "principal": "Cuéntanos qué necesitas",
     "secundaria": "Explorar soluciones",
     "portafolio": "Proyectos",
     "pausar": "Pausar animación",
@@ -35,21 +35,21 @@
     "identidad": "Lo que te entregamos",
     "equipo": "En MSJ Systems entregamos tu página o sistema en funcionamiento, junto con una guía para las tareas diarias de tu equipo.",
     "filosofia": "La tecnología debe simplificar el trabajo, no complicarlo.",
-    "invitacion": "Piensa en la última vez que una tarea se complicó. ¿Qué pasó y cómo te gustaría resolverlo? Con ese ejemplo podemos empezar.",
+    "invitacion": "Para pedir una cotización, describe qué quieres lograr, quién usará la solución y cuándo la necesitas. Si todavía tienes dudas, elige «Quiero orientación».",
     "red": "Contactar a MSJ Systems en Facebook",
     "tipo": "¿Qué necesitas?",
     "opcion": "Quiero orientación",
     "campo": "Describe tu proyecto",
     "sugerencia": "Por ejemplo, ayer aceptamos dos pedidos para la última pieza disponible…",
-    "avisoRed": "Prepara tu mensaje aquí. Después de copiarlo, abre Facebook y pégalo para enviarlo.",
-    "copiar": "Copiar solicitud",
-    "copiado": "Solicitud copiada. Ahora puedes pegarla en Facebook.",
+    "avisoRed": "Copia tu solicitud y pégala en un mensaje de Facebook para enviarla a MSJ Systems.",
+    "copiar": "Copiar solicitud para Facebook",
+    "copiado": "Solicitud copiada. Abre Facebook, pega el texto en un mensaje y envíalo.",
     "manual": "Selecciona y copia el texto para compartirlo en Facebook.",
     "avisoCorreo": "Se abrirá tu aplicación de correo para que revises y envíes el mensaje.",
     "enviar": "Abrir mi correo",
     "volver": "Volver al inicio",
-    "tituloCasos": "Proyectos en uso por nuestros clientes",
-    "introCasos": "Desarrollamos estos tres proyectos para clientes reales y todos están en funcionamiento. Para proteger su privacidad, las capturas y simulaciones usan datos de ejemplo y no dan acceso a los entornos de los clientes.",
+    "tituloCasos": "Proyectos que nuestros clientes ya utilizan",
+    "introCasos": "Desde nuestra primera automatización de multas hasta los sistemas de gestión y las invitaciones digitales, cada proyecto responde a una necesidad real. Las capturas y simulaciones usan datos de ejemplo para proteger la privacidad de nuestros clientes.",
     "verCasos": "Explorar los proyectos",
     "cierreCasos": "¿Cómo sería en tu negocio?",
     "pruebas": "Soluciones que nuestros clientes ya utilizan",
@@ -59,7 +59,10 @@
     "mision": "Desarrollar soluciones tecnológicas a medida que simplifiquen procesos, organicen la información y permitan aprovechar mejor el tiempo y los recursos.",
     "vision": "Consolidarnos como una empresa tecnológica referente en México, ampliando el acceso a soluciones digitales para quienes enfrentan barreras económicas o tecnológicas.",
     "etapas": "Tecnología para cada etapa de tu negocio",
-    "alcance": "Desarrollamos soluciones adaptadas a las necesidades de cada organización, independientemente de su tamaño o sector."
+    "alcance": "Desarrollamos soluciones adaptadas a las necesidades de cada organización, independientemente de su tamaño o sector.",
+    "cotizar": "Pedir una cotización",
+    "orientacion": "Pedir orientación para mi proyecto",
+    "pasoFinal": "Abrir Facebook para enviar mi solicitud"
   },
   "soluciones": [
     {
@@ -67,7 +70,7 @@
       "resumen": "Diseñamos una página para la campaña con precios, ejemplos y un botón para cotizar.",
       "icono": "web",
       "id": "sitios-web",
-      "cta": "Consultar por una web",
+      "cta": "Cotizar mi página web",
       "problema": "Tu anuncio recibe clics, pero la gente no encuentra dónde cotizar.",
       "grupo": "Llegar a tus clientes"
     },
@@ -75,7 +78,7 @@
       "id": "eventos",
       "nombre": "Invitaciones digitales",
       "resumen": "Cada invitado confirma sus lugares desde la invitación y tú ves la lista actualizada.",
-      "cta": "Diseñar mi invitación",
+      "cta": "Cotizar mi invitación",
       "icono": "eventos",
       "problema": "El salón necesita el número de asistentes y las respuestas están en varios chats.",
       "grupo": "Llegar a tus clientes"
@@ -84,7 +87,7 @@
       "id": "tiendas",
       "nombre": "Comercio electrónico",
       "resumen": "El cliente elige talla y color en el catálogo, paga en línea y consulta su pedido.",
-      "cta": "Crear mi tienda",
+      "cta": "Cotizar mi tienda en línea",
       "icono": "tiendas",
       "problema": "Una tienda recibe pedidos por chat y confunde tallas.",
       "grupo": "Llegar a tus clientes"
@@ -92,7 +95,7 @@
     {
       "id": "crm",
       "nombre": "Seguimiento de ventas (CRM)",
-      "cta": "Organizar mis ventas",
+      "cta": "Consultar sobre un CRM",
       "icono": "crm",
       "problema": "Una cotización se queda sin respuesta porque nadie sabe quién debe llamar.",
       "resumen": "El CRM asigna un responsable y recuerda cuándo retomar cada venta.",
@@ -101,7 +104,7 @@
     {
       "id": "reservas",
       "nombre": "Citas y reservaciones",
-      "cta": "Crear mi agenda",
+      "cta": "Cotizar una agenda en línea",
       "icono": "agenda",
       "problema": "Dos clientes del salón de belleza llegan para la misma hora.",
       "resumen": "Una agenda en línea muestra horarios libres y bloquea cada turno al reservarlo.",
@@ -111,7 +114,7 @@
       "id": "gestion",
       "nombre": "Sistemas de gestión",
       "resumen": "Un inventario compartido descuenta cada venta y muestra qué queda en cada sucursal.",
-      "cta": "Organizar mi operación",
+      "cta": "Cotizar un sistema de gestión",
       "icono": "gestion",
       "problema": "Dos sucursales prometen entregar la última pieza.",
       "grupo": "Atender cada solicitud"
@@ -121,14 +124,14 @@
       "resumen": "Con una sola captura se generan la orden, la remisión y el reporte.",
       "icono": "procesos",
       "id": "automatizacion",
-      "cta": "Automatizar una tarea",
+      "cta": "Consultar sobre automatización",
       "problema": "Tu equipo copia los datos de cada pedido en tres formatos.",
       "grupo": "Mejorar tu operación"
     },
     {
       "id": "indicadores",
       "nombre": "Tableros de indicadores",
-      "cta": "Definir mis indicadores",
+      "cta": "Cotizar un tablero",
       "icono": "datos",
       "problema": "Para saber qué obra va tarde tienes que abrir cinco reportes.",
       "resumen": "Un tablero compara el avance de cada obra con el calendario y señala los retrasos.",
@@ -139,7 +142,7 @@
       "resumen": "Creamos una app que reúne fotos, piezas y autorizaciones por vehículo.",
       "icono": "sistema",
       "id": "sistemas",
-      "cta": "Consultar por software",
+      "cta": "Cotizar software a medida",
       "problema": "Un taller pierde las notas de reparación de cada auto.",
       "grupo": "Mejorar tu operación"
     }
@@ -167,6 +170,110 @@
     }
   ],
   "proyectos": [
+    {
+      "id": "multas",
+      "nombre": "Multas y adeudos",
+      "area": "Nuestra primera automatización",
+      "estado": "Automatización en uso",
+      "resumen": "Antes, hasta 1 minuto por placa. El sistema promedió 5,1 segundos por placa en 33 consultas.",
+      "problema": "El equipo consultaba las placas de una en una y reunía los resultados a mano. Cada placa podía tomar hasta un minuto.",
+      "solucion": "El equipo selecciona las placas desde Excel o carga una lista. El panel evita duplicados, muestra el avance de cada lote y permite descargar los resultados en CSV.",
+      "stack": "Python, HTML, CSS y JavaScript.",
+      "entrega": "Panel local para consultar multas y adeudos por lotes. Fue la primera automatización que desarrollamos en MSJ Systems.",
+      "restriccion": "La duración depende de la conexión y del tiempo de respuesta del servicio de consulta. Las placas de las capturas son ficticias.",
+      "decisiones": [
+        {
+          "titulo": "Cómo medimos el tiempo por placa",
+          "detalle": "Dos lotes completados sin errores registraron 11 consultas en 43,72 segundos y 22 en 123,64 segundos. Dividimos el tiempo total entre 33 consultas. El minuto manual es un máximo reportado, no un promedio. El registro del sistema no mide el trabajo de preparar la lista ni revisar los resultados."
+        }
+      ],
+      "capturas": [
+        {
+          "archivo": "multas/seleccion.png",
+          "titulo": "Selección",
+          "alt": "Panel de multas con cuatro placas de ejemplo seleccionadas desde Excel."
+        },
+        {
+          "archivo": "multas/avance.png",
+          "titulo": "Avance",
+          "alt": "Panel de seguimiento con tres de cuatro consultas de ejemplo completadas."
+        }
+      ],
+      "impacto": {
+        "antes": "Hasta 1 min por placa",
+        "ahora": "5,1 s por placa",
+        "nota": "Tiempo manual máximo reportado frente al promedio del sistema en 33 consultas de dos lotes. La atención del equipo se estima por separado.",
+        "unidad": "Placas",
+        "base": 100,
+        "manual": 60,
+        "actual": 10
+      },
+      "servicio": "automatizacion",
+      "cta": "Cotizar una automatización similar",
+      "mensaje": "Quiero automatizar una tarea repetitiva. Actualmente mi equipo ",
+      "serieCapturas": 3
+    },
+    {
+      "id": "nexo",
+      "nombre": "NEXO",
+      "area": "Contratos y almacén",
+      "resumen": "Antes, cada bien tenía un kardex en Excel. Hoy, cada entrada o salida actualiza automáticamente las existencias y el valor del inventario.",
+      "problema": "El equipo llevaba un kardex en Excel por cada bien. Con cada entrada o salida tenía que actualizar el registro y comprobar el saldo.",
+      "solucion": "En NEXO, el equipo registra el movimiento una sola vez. El sistema actualiza el kardex y las existencias, recalcula el precio promedio en las compras y conserva el historial para auditorías.",
+      "decisiones": [
+        {
+          "titulo": "Contratos y convenios",
+          "detalle": "La ficha de cada contrato reúne proveedor, monto, vigencia y convenios modificatorios. Así se puede consultar qué condiciones cambiaron y a qué contrato corresponden."
+        },
+        {
+          "titulo": "Precio promedio ponderado",
+          "detalle": "El sistema toma en cuenta el precio y la cantidad de cada entrada. El historial por artículo muestra el costo promedio, las unidades disponibles y su valor después de cada movimiento."
+        },
+        {
+          "titulo": "Ajustes y auditoría",
+          "detalle": "Cuando el conteo físico difiere del registro, el responsable puede justificar un ajuste. La bitácora permite consultar quién hizo el cambio, cuándo y qué valores se modificaron."
+        },
+        {
+          "titulo": "Interfaz de firma electrónica",
+          "detalle": "Diseñamos el paso de firma dentro de la autorización y entrega de materiales. La validación de certificados requiere integrar el servicio de firma correspondiente."
+        }
+      ],
+      "capturas": [
+        {
+          "archivo": "nexo/contratos.png",
+          "titulo": "Contratos",
+          "alt": "Listado de contratos con vigencias, proveedores, montos y estado."
+        },
+        {
+          "archivo": "nexo/kardex.png",
+          "titulo": "Kardex",
+          "alt": "Movimientos de un artículo con precio promedio, existencias y saldo valuado."
+        },
+        {
+          "archivo": "nexo/auditoria.png",
+          "titulo": "Auditoría",
+          "alt": "Bitácora con fecha, usuario, operación y detalle de cada cambio."
+        }
+      ],
+      "stack": "React, Node.js, PostgreSQL y Docker.",
+      "entrega": "El cliente ya utiliza NEXO para gestionar contratos e inventario. La aplicación se entrega con Docker. La interfaz de firma electrónica sigue en fase de prototipo.",
+      "restriccion": "La validación de certificados requiere integrar un servicio de firma.",
+      "demo": "almacen",
+      "estado": "Sistema en uso",
+      "servicio": "gestion",
+      "cta": "Consultar por un sistema como NEXO",
+      "mensaje": "Me interesa un sistema como NEXO para gestionar ",
+      "impacto": {
+        "antes": "Excel por bien",
+        "ahora": "Kardex automático",
+        "nota": "Al registrar un movimiento, el equipo puede consultar el saldo actualizado sin volver a capturarlo en Excel.",
+        "unidad": "Movimientos",
+        "base": 100,
+        "manual": 120,
+        "actual": 30
+      },
+      "serieCapturas": 1
+    },
     {
       "nombre": "Gestión de Obras",
       "problema": "¿Cómo detectar un retraso entre varios frentes de obra y consultar la evidencia del día sin abrir cada reporte?",
@@ -210,55 +317,11 @@
       "entrega": "El cliente ya utiliza la aplicación para dar seguimiento a sus obras. La simulación permite probar el control de avance con datos ficticios.",
       "restriccion": "Capacidad limitada de cómputo y almacenamiento para conservar evidencias.",
       "demo": "obra",
-      "estado": "Sistema en uso"
-    },
-    {
-      "id": "nexo",
-      "nombre": "NEXO",
-      "area": "Contratos y almacén",
-      "resumen": "El equipo de almacén consulta contratos y registra movimientos para conocer las existencias y el costo promedio.",
-      "problema": "¿Cómo saber cuánto vale el inventario cuando un mismo artículo llega a distintos precios?",
-      "solucion": "Desarrollamos NEXO para consultar contratos y seguir cada movimiento del almacén. El equipo puede revisar qué entró, qué se entregó y cómo cambió el valor de las existencias.",
-      "decisiones": [
-        {
-          "titulo": "Contratos y convenios",
-          "detalle": "La ficha de cada contrato reúne proveedor, monto, vigencia y convenios modificatorios. Así se puede consultar qué condiciones cambiaron y a qué contrato corresponden."
-        },
-        {
-          "titulo": "Precio promedio ponderado",
-          "detalle": "El sistema toma en cuenta el precio y la cantidad de cada entrada. El historial por artículo muestra el costo promedio, las unidades disponibles y su valor después de cada movimiento."
-        },
-        {
-          "titulo": "Ajustes y auditoría",
-          "detalle": "Cuando el conteo físico difiere del registro, el responsable puede justificar un ajuste. La bitácora permite consultar quién hizo el cambio, cuándo y qué valores se modificaron."
-        },
-        {
-          "titulo": "Interfaz de firma electrónica",
-          "detalle": "Diseñamos el paso de firma dentro de la autorización y entrega de materiales. La validación de certificados requiere integrar el servicio de firma correspondiente."
-        }
-      ],
-      "capturas": [
-        {
-          "archivo": "nexo/contratos.png",
-          "titulo": "Contratos",
-          "alt": "Listado de contratos con vigencias, proveedores, montos y estado."
-        },
-        {
-          "archivo": "nexo/kardex.png",
-          "titulo": "Kardex",
-          "alt": "Movimientos de un artículo con precio promedio, existencias y saldo valuado."
-        },
-        {
-          "archivo": "nexo/auditoria.png",
-          "titulo": "Auditoría",
-          "alt": "Bitácora con fecha, usuario, operación y detalle de cada cambio."
-        }
-      ],
-      "stack": "React, Node.js, PostgreSQL y Docker.",
-      "entrega": "El cliente ya utiliza NEXO para gestionar contratos e inventario. La aplicación se entrega con Docker. La interfaz de firma electrónica sigue en fase de prototipo.",
-      "restriccion": "La validación de certificados requiere integrar un servicio de firma.",
-      "demo": "almacen",
-      "estado": "Sistema en uso"
+      "estado": "Sistema en uso",
+      "servicio": "gestion",
+      "cta": "Cotizar un sistema para mis obras",
+      "mensaje": "Me interesa un sistema como Gestión de Obras para dar seguimiento a ",
+      "serieCapturas": 0
     },
     {
       "id": "invitacion-digital",
@@ -288,7 +351,11 @@
           "alt": "Ilustración de los atuendos sugeridos y explicación del código de vestimenta formal."
         }
       ],
-      "estado": "Invitación en uso"
+      "estado": "Invitación en uso",
+      "servicio": "eventos",
+      "cta": "Cotizar una invitación para mi evento",
+      "mensaje": "Me interesa una invitación digital como Mi Corazón Encantado para ",
+      "serieCapturas": 2
     }
   ],
   "valores": [

@@ -73,3 +73,13 @@ El inicio presenta la oferta, agrupa las soluciones por necesidad, muestra los p
 En `src/contenido.json`, cada perfil de `publicos` combina tres fragmentos de texto con dos enlaces. En `primero` y `segundo`, usa `texto` para las palabras visibles y `destino` para el identificador del servicio. Para una galería de celular usa `vertical: true` en la ficha. Las capturas de la invitación en `assets/invitacion` muestran datos de ejemplo. Conserva fuera del sitio los enlaces de acceso individual, nombres reales, pases QR y datos bancarios.
 
 Las fotos ilustrativas se guardan como WebP en `assets/fotos`. El campo `foto` de cada perfil contiene el nombre del archivo sin extensión. La portada usa `portada.webp` y Metodología usa `proceso.webp`. Los degradados y el encuadre se ajustan en `src/site.css`. Las imágenes generadas son ilustrativas y se mantienen separadas de los casos reales.
+
+## Indicadores de trabajo y automatización
+
+En `src/contenido.json`, el bloque opcional `impacto` muestra una comparación y un ejemplo editable. Los campos `base`, `manual` y `actual` indican la cantidad de operaciones y los segundos de atención por operación antes y después. Son supuestos ilustrativos. El cálculo en `src/demos.js` multiplica el volumen por la diferencia en segundos. Si el resultado es negativo, se indica trabajo adicional.
+
+Para medir un ahorro real, registrar volumen y periodo comparables, cronometrar el trabajo activo de preparación, captura, supervisión y revisión de excepciones antes y después, y sumar los tiempos de todas las personas. Separar la espera sin intervención. En Multas se midió el tiempo del proceso en dos lotes locales completados sin errores, 11 consultas en 43,7188 s y 22 en 123,64384 s. El promedio ponderado se obtiene al dividir 167,36264 s entre 33. El máximo manual de un minuto procede del responsable del proyecto. En NEXO se documentó el cambio de procedimiento. No se dispone de tiempos humanos medios ni volúmenes mensuales verificados para ninguno de los dos proyectos.
+
+Las capturas de Multas se prepararon con una vista local del panel sin scripts operativos, marcas institucionales ni datos originales. Los identificadores y el avance visible son ejemplos.
+
+El orden de `proyectos` en `src/contenido.json` determina el orden de las fichas en las dos páginas. Para cambiarlo, mueve los objetos completos y conserva su `serieCapturas`, que mantiene estables las rutas de las imágenes. Para nuevos proyectos omite ese campo y se usará el identificador.

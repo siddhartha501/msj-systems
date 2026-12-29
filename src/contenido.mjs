@@ -23,7 +23,7 @@ for(const [key,items,fields] of [
   ['publicos',publicos,['nombre','inicio','medio','fin','foto']],
   ['valores',valores,['nombre','detalle']],
   ['pasos',pasos,['nombre','detalle']],
-  ['proyectos',proyectos,['id','nombre','resumen','problema','solucion','stack','estado','entrega','restriccion']]
+  ['proyectos',proyectos,['id','nombre','resumen','problema','solucion','stack','estado','servicio','cta','mensaje','entrega','restriccion']]
 ]){
   if(!Array.isArray(items) || (!items.length && key!=='proyectos'))
     throw Error('Revisa la lista '+key+' en contenido.json')
@@ -40,4 +40,19 @@ for (const p of [...soluciones,...proyectos]) {
 for(const p of publicos) for(const link of [p.primero,p.segundo]){
   required(link,['texto','destino'],p.nombre)
   if(!soluciones.some(s=>s.id===link.destino)) throw Error("Destino de servicio inválido para "+p.nombre)
+}
+
+for(const p of proyectos) if(!soluciones.some(s=>s.id===p.servicio)) throw Error("Servicio inválido para "+p.nombre)
+
+for(const {impacto:k,nombre} of proyectos) if(k){
+  required(k,['antes','ahora','nota','unidad'],nombre)
+  if(!Number.isInteger(k.base)||k.base<1||![k.base,k.manual,k.actual].every(n=>Number.isFinite(n)&&n>=0&&n<=1000000)) throw Error('Revisa los valores de ejemplo de '+nombre)
+}
+
+const series = new Set()
+for (const p of proyectos) {
+  const serie = p.serieCapturas ?? p.id
+  if ((p.serieCapturas != null && (!Number.isSafeInteger(serie) || serie < 0)) || series.has(String(serie)))
+    throw Error('Serie de capturas inválida o duplicada en '+p.nombre)
+  series.add(String(serie))
 }
