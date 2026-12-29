@@ -1,5 +1,5 @@
 import data from './contenido.json' with {type:'json'}
-export const {empresa, textos, proyectos, soluciones, pasos} = data
+export const {publicos,valores,empresa, textos, proyectos, soluciones, pasos} = data
 export const {animacion} = data
 if (!Number.isInteger(animacion?.galeriaMs) || animacion.galeriaMs < 3000 || animacion.galeriaMs > 60000)
   throw Error('Usa entre 3000 y 60000 milisegundos en animacion.galeriaMs')
@@ -20,8 +20,10 @@ if(!/^https:\/\/(www\.)?facebook\.com\//i.test(empresa.facebook))
   throw Error('Revisa empresa.facebook en contenido.json')
 for(const [key,items,fields] of [
   ['soluciones',soluciones,['id','grupo','nombre','problema','resumen','cta']],
+  ['publicos',publicos,['nombre','inicio','medio','fin']],
+  ['valores',valores,['nombre','detalle']],
   ['pasos',pasos,['nombre','detalle']],
-  ['proyectos',proyectos,['id','nombre','resumen','problema','solucion','stack','entrega','restriccion']]
+  ['proyectos',proyectos,['id','nombre','resumen','problema','solucion','stack','estado','entrega','restriccion']]
 ]){
   if(!Array.isArray(items) || (!items.length && key!=='proyectos'))
     throw Error('Revisa la lista '+key+' en contenido.json')
@@ -33,4 +35,9 @@ const ids = new Set()
 for (const p of [...soluciones,...proyectos]) {
   if (!/^[a-z0-9-]+$/.test(p.id) || ids.has(p.id)) throw Error('Revisa el identificador '+p.id)
   ids.add(p.id)
+}
+
+for(const p of publicos) for(const link of [p.primero,p.segundo]){
+  required(link,['texto','destino'],p.nombre)
+  if(!soluciones.some(s=>s.id===link.destino)) throw Error("Destino de servicio inválido para "+p.nombre)
 }

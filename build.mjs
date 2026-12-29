@@ -3,7 +3,7 @@ import { mkdir, copyFile, writeFile, readFile, rm } from 'node:fs/promises'
 import sharp from 'sharp'
 import woff from 'wawoff2'
 import { illustration } from './src/estructura.mjs'
-import { empresa, textos, proyectos, soluciones, pasos, animacion } from './src/contenido.mjs'
+import { publicos, valores, empresa, textos, proyectos, soluciones, pasos, animacion } from './src/contenido.mjs'
 import iconos from './src/iconos.json' with {type:'json'}
 
 const { nombre, titulo, descripcion, correo, url } = empresa
@@ -56,6 +56,7 @@ function metadata(path) {
 }
 const organization={'@type':'Organization',name:nombre,description:descripcion,sameAs:[empresa.facebook],
   ...(url && {url,'@id':url+'#organizacion',logo:url+'dist/media/MSJ-Monograma-Color.svg'}),...(correo && {email:correo})}
+const serviceLink = link => `<a href="#${link.destino}">${escape(link.texto)}</a>`
 const content = {
   base:'',
   ...Object.fromEntries(Object.entries({...empresa,...textos}).map(([key,val])=>[key,escape(val)])),
@@ -75,13 +76,19 @@ const content = {
     <svg aria-hidden="true" viewBox="0 0 58 58"><g class="glyph ${s.icono}" transform="translate(5 5)">${(iconos[s.icono] || iconos.sistema).map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</g><g class="pieces" stroke="none">${servicePieces()}</g></svg>
     <h3>${escape(s.nombre)}</h3><p class="pain">${escape(s.problema)}</p><p>${escape(s.resumen)}</p>
     <a href="#contacto" data-solution="${escape(s.nombre)}">${escape(s.cta)} ↗</a></article>`).join('')}</div></div>`).join(''),
+  perfiles: publicos.map((p,i)=>`<details class="profile"${i===0?' open':''}>
+    <summary>${escape(p.nombre)}<span class="plus" aria-hidden="true"></span></summary>
+    <div><p>${escape(p.inicio)}${serviceLink(p.primero)}${escape(p.medio)}${serviceLink(p.segundo)}${escape(p.fin)}</p></div>
+  </details>`).join(''),
+  listaValores: valores.map(v=>`<div><dt>${escape(v.nombre)}</dt><dd>${escape(v.detalle)}</dd></div>`).join(''),
+  nombresValores: escape(valores.map(v=>v.nombre).join(' · ')),
   pasos: pasos.map(({nombre,detalle},i)=>`<li style="--step:${i}">${mark(i/(pasos.length-1 || 1))}
     <span class="number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>
     <h3>${escape(nombre)}</h3><p>${escape(detalle)}</p></li>`).join(''),
   proyectosNav: proyectos.length ? `<a href="proyectos.html">${escape(textos.portafolio)}</a>` : '',
   portfolio: proyectos.length ? `<section id="proyectos"><div class="wrap teasers">
     <div><p class="label">${escape(textos.portafolio)}</p><h2>${escape(textos.pruebas)}</h2><a href="proyectos.html">${escape(textos.verCasos)} →</a></div>
-    ${proyectos.map(p=>`<a class="teaser" href="proyectos.html#${p.id}"><h3>${escape(p.nombre)} <span aria-hidden="true">↗</span></h3><p>${escape(p.resumen)}</p></a>`).join('')}
+    ${proyectos.map(p=>`<a class="teaser" href="proyectos.html#${p.id}"><span class="case-status">${escape(p.estado)}</span><h3>${escape(p.nombre)} <span aria-hidden="true">↗</span></h3><p>${escape(p.resumen)}</p></a>`).join('')}
     </div></section>` : '', 
   opciones: soluciones.map(s=>'<option>'+escape(s.nombre)+'</option>').join(''),
   canal: correo ? `<a href="mailto:${correo}">${correo}</a>` : '',

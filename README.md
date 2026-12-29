@@ -67,3 +67,7 @@ Ejecuta `npm run build`, `npm test` y después `python empaquetar.py` para actua
 ## Recorrido de la página
 
 El inicio presenta la oferta, agrupa las soluciones por necesidad, muestra los proyectos, explica el proceso y los entregables y cierra con el contacto. La navegación y el pie siguen ese orden. En `src/contenido.json`, usa el mismo valor de `grupo` para reunir servicios. Los grupos se muestran en el orden de su primera aparición. Mantén juntas sus tarjetas para que el formulario siga el mismo orden. Los ejemplos de la metodología ilustran un pedido de inventario y se pueden editar en `pasos`.
+
+## Perfiles y galería vertical
+
+En `src/contenido.json`, cada perfil de `publicos` combina tres fragmentos de texto con dos enlaces. En `primero` y `segundo`, usa `texto` para las palabras visibles y `destino` para el identificador del servicio. Para una galería de celular usa `vertical: true` en la ficha. Las capturas de la invitación en `assets/invitacion` muestran datos de ejemplo. Conserva fuera del sitio los enlaces de acceso individual, nombres reales, pases QR y datos bancarios.

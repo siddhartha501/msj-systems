@@ -183,6 +183,7 @@ for (const gallery of document.querySelectorAll('.gallery')) {
       if(!dialog.showModal || event.ctrlKey || event.metaKey) return
       event.preventDefault()
       dialog.querySelector('.viewer').replaceChildren(slide.querySelector('img').cloneNode())
+      dialog.classList.toggle('portrait-view',!!slide.closest('.portrait'))
       dialog.showModal()
       schedule()
     }

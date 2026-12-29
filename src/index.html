@@ -52,6 +52,10 @@
       </div>
     </div>
   </section>
+  <section class="wrap block audience" id="etapas" aria-labelledby="etapas-title">
+    <div><h2 id="etapas-title">{{etapas}}</h2><p>{{alcance}}</p></div>
+    <div class="profiles">{{perfiles}}</div>
+  </section>
   <section id="soluciones" class="tint block">
     <div class="wrap">
       <p class="label">{{soluciones}}</p>
@@ -67,13 +71,33 @@
       <p>{{enfoque}}</p>
     </div>
     <ol class="process" role="list">{{pasos}}</ol>
+    <div class="delivery">
+      <h3>{{identidad}}</h3>
+      <div><p>{{equipo}}</p><p>{{documentacion}}</p></div>
+    </div>
     </div>
   </section>
-  <section id="nosotros" class="dark block">
-    <div class="wrap split">
-      <div><p class="label">{{nosotros}}</p><h2>{{identidad}}</h2></div>
-      <div><p>{{equipo}}</p>
-      <p>{{filosofia}}</p></div>
+  <section id="nosotros" class="dark block" aria-labelledby="purpose">
+    <div class="wrap">
+      <div class="principles">
+        <div>
+          <p class="label">{{nosotros}} · Propósito</p>
+          <h2 id="purpose">{{proposito}}</h2>
+          <h3>Filosofía</h3>
+          <p>{{filosofia}}</p>
+        </div>
+        <div>
+          <h3>Misión</h3>
+          <p>{{mision}}</p>
+          <h3>Visión</h3>
+          <p>{{vision}}</p>
+        </div>
+      </div>
+      <details class="values">
+        <summary>Nuestros valores<span class="plus" aria-hidden="true"></span></summary>
+        <dl>{{listaValores}}</dl>
+      </details>
+      <p class="value-names">{{nombresValores}}</p>
     </div>
   </section>
   <section class="wrap split block" id="contacto">
@@ -109,6 +133,7 @@
   <div class="wrap bar">
     <img src="media/MSJ-Principal-Blanco.svg" alt="{{nombre}}" width="274" height="136">
     <div role="navigation" aria-label="Índice del sitio" class="site-map">
+      <a href="{{base}}#etapas">Para quién trabajamos</a>
       <a href="{{base}}#soluciones">{{soluciones}}</a>
       {{proyectosNav}}
       <a href="{{base}}#metodologia">{{metodologia}}</a>

@@ -34,7 +34,7 @@
     "enfoque": "Imagina que un cliente hace un pedido y tu equipo tiene que confirmar si hay existencias. Así convertimos esa tarea en una función del sistema.",
     "identidad": "Lo que te entregamos",
     "equipo": "En MSJ Systems entregamos tu página o sistema en funcionamiento, junto con una guía para las tareas diarias de tu equipo.",
-    "filosofia": "También documentamos el alcance, las funciones y las decisiones técnicas para que puedas mantener el proyecto y planear futuras mejoras.",
+    "filosofia": "La tecnología debe simplificar el trabajo, no complicarlo.",
     "invitacion": "Piensa en la última vez que una tarea se complicó. ¿Qué pasó y cómo te gustaría resolverlo? Con ese ejemplo podemos empezar.",
     "red": "Contactar a MSJ Systems en Facebook",
     "tipo": "¿Qué necesitas?",
@@ -48,12 +48,18 @@
     "avisoCorreo": "Se abrirá tu aplicación de correo para que revises y envíes el mensaje.",
     "enviar": "Abrir mi correo",
     "volver": "Volver al inicio",
-    "tituloCasos": "Sistemas a medida en acción",
-    "introCasos": "¿Qué obra va tarde? ¿Cuánto vale el inventario después de una compra? Explora cómo responden Gestión de Obras y NEXO. Ambos sistemas están en uso. Para proteger la privacidad de sus usuarios, las capturas y simulaciones usan datos de ejemplo.",
-    "verCasos": "Probar las simulaciones",
+    "tituloCasos": "Proyectos en uso por nuestros clientes",
+    "introCasos": "Desarrollamos estos tres proyectos para clientes reales y todos están en funcionamiento. Para proteger su privacidad, las capturas y simulaciones usan datos de ejemplo y no dan acceso a los entornos de los clientes.",
+    "verCasos": "Explorar los proyectos",
     "cierreCasos": "¿Cómo sería en tu negocio?",
-    "pruebas": "Sistemas en uso",
-    "retomar": "Conoce nuestra metodología"
+    "pruebas": "Soluciones que nuestros clientes ya utilizan",
+    "retomar": "Conoce nuestra metodología",
+    "documentacion": "También documentamos el alcance, las funciones y las decisiones técnicas para que puedas mantener el proyecto y planear futuras mejoras.",
+    "proposito": "Hacer de la tecnología una herramienta de progreso accesible.",
+    "mision": "Desarrollar soluciones tecnológicas a medida que simplifiquen procesos, organicen la información y permitan aprovechar mejor el tiempo y los recursos.",
+    "vision": "Consolidarnos como una empresa tecnológica referente en México, ampliando el acceso a soluciones digitales para quienes enfrentan barreras económicas o tecnológicas.",
+    "etapas": "Tecnología para cada etapa de tu negocio",
+    "alcance": "Desarrollamos soluciones adaptadas a las necesidades de cada organización, independientemente de su tamaño o sector."
   },
   "soluciones": [
     {
@@ -198,18 +204,19 @@
         }
       ],
       "id": "gestion-de-obras",
-      "resumen": "Compara el avance de una obra con el calendario y descubre si hay retrasos.",
+      "resumen": "El equipo de obra compara el avance diario con lo programado y consulta las fotografías de cada frente.",
       "area": "Construcción y supervisión",
       "stack": "Python, Django, PostgreSQL y JavaScript. SQLite en la versión de demostración.",
-      "entrega": "Aplicación web en uso. Prueba el seguimiento de un frente con datos simulados.",
+      "entrega": "El cliente ya utiliza la aplicación para dar seguimiento a sus obras. La simulación permite probar el control de avance con datos ficticios.",
       "restriccion": "Capacidad limitada de cómputo y almacenamiento para conservar evidencias.",
-      "demo": "obra"
+      "demo": "obra",
+      "estado": "Sistema en uso"
     },
     {
       "id": "nexo",
       "nombre": "NEXO",
       "area": "Contratos y almacén",
-      "resumen": "Registra una compra y observa cómo cambian las existencias y el costo promedio.",
+      "resumen": "El equipo de almacén consulta contratos y registra movimientos para conocer las existencias y el costo promedio.",
       "problema": "¿Cómo saber cuánto vale el inventario cuando un mismo artículo llega a distintos precios?",
       "solucion": "Desarrollamos NEXO para consultar contratos y seguir cada movimiento del almacén. El equipo puede revisar qué entró, qué se entregó y cómo cambió el valor de las existencias.",
       "decisiones": [
@@ -248,9 +255,128 @@
         }
       ],
       "stack": "React, Node.js, PostgreSQL y Docker.",
-      "entrega": "Aplicación web en uso, empaquetada para Docker. La interfaz de firma electrónica es un prototipo.",
+      "entrega": "El cliente ya utiliza NEXO para gestionar contratos e inventario. La aplicación se entrega con Docker. La interfaz de firma electrónica sigue en fase de prototipo.",
       "restriccion": "La validación de certificados requiere integrar un servicio de firma.",
-      "demo": "almacen"
+      "demo": "almacen",
+      "estado": "Sistema en uso"
+    },
+    {
+      "id": "invitacion-digital",
+      "nombre": "Mi Corazón Encantado",
+      "area": "Invitación digital de boda",
+      "resumen": "Los invitados abren su pase personal desde el celular, consultan los detalles de la boda y confirman su asistencia.",
+      "problema": "¿Cómo reunir los detalles de una boda y el pase de cada invitado sin repartir la información entre varios mensajes?",
+      "solucion": "Al abrir el sobre aparece una bienvenida personalizada. Desde ahí, cada invitado puede consultar la fecha, las ubicaciones y el código de vestimenta, confirmar su asistencia y acceder a su pase QR.",
+      "stack": "HTML, CSS y JavaScript en el navegador.",
+      "entrega": "La pareja ya utiliza la invitación digital. Cada invitado accede mediante un enlace personal.",
+      "restriccion": "El enlace y el pase son personales. Las capturas conservan el diseño original con nombres y fecha de ejemplo.",
+      "vertical": true,
+      "capturas": [
+        {
+          "archivo": "invitacion/cover.png",
+          "titulo": "Portada",
+          "alt": "Sobre de boda color marfil con detalles dorados y sello de lacre rojo."
+        },
+        {
+          "archivo": "invitacion/welcome.png",
+          "titulo": "Saludo",
+          "alt": "Bienvenida en color vino con el nombre de ejemplo, número de pases y accesos a los detalles."
+        },
+        {
+          "archivo": "invitacion/dress.png",
+          "titulo": "Vestimenta",
+          "alt": "Ilustración de los atuendos sugeridos y explicación del código de vestimenta formal."
+        }
+      ],
+      "estado": "Invitación en uso"
+    }
+  ],
+  "valores": [
+    {
+      "nombre": "Eficiencia",
+      "detalle": "Obtener mejores resultados mediante el aprovechamiento inteligente del tiempo y los recursos."
+    },
+    {
+      "nombre": "Simplicidad",
+      "detalle": "Resolver problemas complejos sin generar complejidad innecesaria."
+    },
+    {
+      "nombre": "Accesibilidad",
+      "detalle": "Reducir las barreras que limitan el acceso a la tecnología."
+    },
+    {
+      "nombre": "Excelencia",
+      "detalle": "Cuidar la calidad, precisión y funcionalidad de cada solución."
+    },
+    {
+      "nombre": "Adaptabilidad",
+      "detalle": "Desarrollar tecnología que responda a las necesidades reales de cada cliente."
+    },
+    {
+      "nombre": "Integridad",
+      "detalle": "Actuar con honestidad, transparencia y responsabilidad."
+    },
+    {
+      "nombre": "Innovación",
+      "detalle": "Cuestionar los métodos existentes para encontrar mejores formas de trabajar."
+    }
+  ],
+  "publicos": [
+    {
+      "nombre": "Emprendedores y empresas emergentes",
+      "inicio": "Al lanzar tu negocio, una ",
+      "primero": {
+        "texto": "página web",
+        "destino": "sitios-web"
+      },
+      "medio": " te ayuda a explicar qué ofreces y recibir solicitudes. Con un ",
+      "segundo": {
+        "texto": "CRM",
+        "destino": "crm"
+      },
+      "fin": " puedes dar seguimiento a cada cotización."
+    },
+    {
+      "nombre": "Negocios y comercios",
+      "inicio": "Con una ",
+      "primero": {
+        "texto": "tienda en línea",
+        "destino": "tiendas"
+      },
+      "medio": " tus clientes eligen talla, color y cantidad. Un ",
+      "segundo": {
+        "texto": "sistema de gestión",
+        "destino": "gestion"
+      },
+      "fin": " descuenta cada venta del inventario que compartes con tu local."
+    },
+    {
+      "nombre": "Profesionistas y despachos",
+      "inicio": "Una ",
+      "primero": {
+        "texto": "agenda de citas",
+        "destino": "reservas"
+      },
+      "medio": " permite que tus clientes elijan un horario disponible. Puedes ",
+      "segundo": {
+        "texto": "automatizar los documentos",
+        "destino": "automatizacion"
+      },
+      "fin": " de cada consulta con los datos que ya registraste."
+    },
+    {
+      "nombre": "Empresas y organizaciones",
+      "inicio": "Un ",
+      "primero": {
+        "texto": "sistema a medida",
+        "destino": "sistemas"
+      },
+      "medio": " reúne los reportes de tus sucursales. Con un ",
+      "segundo": {
+        "texto": "tablero de indicadores",
+        "destino": "indicadores"
+      },
+      "fin": " puedes comparar resultados y detectar dónde hace falta intervenir."
     }
   ]
 }

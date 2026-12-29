@@ -1,6 +1,9 @@
 node_modules/
 qa/
-dist/
+dist/*
+!dist/media/
+dist/media/*
+!dist/media/proyecto-*.webp
 
 MSJ-Systems/
 *.zip
