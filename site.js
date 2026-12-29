@@ -51,33 +51,17 @@ form.elements.tipo.addEventListener('change',()=>{
   if(project.value === initialMessage) project.value = ''
 })
 project.oninput = () => project.setCustomValidity(project.value.trim() ? '' : 'Describe tu proyecto.')
-form.onsubmit = async event => {
+form.onsubmit = event => {
   event.preventDefault()
-  const subject = form.elements.tipo.value
-  const body = project.value.trim()
-  const recipient = form.dataset.email
-  if (recipient) {
-    location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
-    return
-  }
-  const message = subject + '\n\n' + body
-  const status = feedback.querySelector('[role="status"]')
-  const fallback = feedback.querySelector('textarea')
-  feedback.hidden = false
-  fallback.hidden = true
-  try {
-    await navigator.clipboard.writeText(message)
-    status.textContent = status.dataset.ok
-    feedback.querySelector('a').focus()
-  } catch {
-    status.textContent = status.dataset.manual
-    fallback.hidden = false
-    fallback.value = message
-    fallback.select()
+  const service = form.elements.tipo.value
+  const subject = 'Consulta de MSJ Systems · ' + service
+  const body = 'Hola, MSJ Systems.\n' + service + '\n\n' + project.value.trim()
+  if (event.submitter?.value === 'email') {
+    location.href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+  } else {
+    window.open('https://wa.me/' + form.dataset.whatsapp + '?text=' + encodeURIComponent(body), '_blank', 'noopener,noreferrer')
   }
 }
-const feedback = form.querySelector('.feedback')
-form.addEventListener('input', () => {feedback.hidden = true})
 
 }
 const playback = document.querySelector('.playback')
@@ -227,6 +211,21 @@ for (const profile of document.querySelectorAll('.profile')) {
       profile.scrollIntoView({block:'start',behavior:'instant'})
   })
 }
+
+/* Mantener el acceso al chat fuera del campo enfocado. */
+const chat = document.querySelector('.wa-float')
+function positionChat(){
+  const active = document.activeElement
+  if(!chat || active === chat) return
+  const field = active.getBoundingClientRect()
+  const overlap = active !== document.body && field.right > innerWidth - 76 &&
+    field.bottom > innerHeight - 86 && field.top < innerHeight
+  chat.classList.toggle('above-field',overlap)
+}
+document.addEventListener('focusin',positionChat)
+document.addEventListener('focusout',()=>requestAnimationFrame(positionChat))
+window.addEventListener('resize',positionChat)
+window.addEventListener('scroll',positionChat,{passive:true})
 
 // Ejemplos locales. El estado dura únicamente mientras la página está abierta.
 const simulations = {
