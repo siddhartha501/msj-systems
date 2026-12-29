@@ -206,6 +206,15 @@ const reveal = new IntersectionObserver(entries => {
 document.querySelectorAll('.service,.split .label,.case,.simulation,main>section,footer').forEach(node=>reveal.observe(node))
 
 
+// Si al cerrar el perfil anterior el nuevo queda bajo la barra fija, recupera su encabezado.
+for (const profile of document.querySelectorAll('.profile')) {
+  profile.addEventListener('toggle', () => {
+    if (!profile.open || !profile.matches(':focus-within')) return
+    if (profile.getBoundingClientRect().top < document.querySelector('header').getBoundingClientRect().bottom)
+      profile.scrollIntoView({block:'start',behavior:'instant'})
+  })
+}
+
 // Ejemplos locales. El estado dura únicamente mientras la página está abierta.
 const simulations = {
   obra(panel) {
