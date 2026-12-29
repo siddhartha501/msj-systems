@@ -23,8 +23,12 @@ document.addEventListener('keydown', e => {
 })
 document.addEventListener('click', e => {
   if (!nav.hidden && mobile.matches && !menu.contains(e.target)) toggleMenu(false)
-  const service = e.target.closest('[data-service]')
-  if (service) form.elements.tipo.value = service.dataset.service
+  const service = e.target.closest('[data-solution]')
+  if (service && form) {
+    form.elements.tipo.value = service.dataset.solution
+    form.dispatchEvent(new Event('input'))
+  }
+  if (e.target.closest('.privacy-link')) document.querySelector('#privacidad').open = true
 })
 document.addEventListener('focusin', e => {
   if (!nav.hidden && mobile.matches && !e.target.closest('header')) toggleMenu(false)
@@ -193,10 +197,10 @@ if(dialog){
 // El contenido sigue visible sin JavaScript o con movimiento reducido.
 const reveal = new IntersectionObserver(entries => {
   for (const entry of entries) {
-    if (!entry.isIntersecting) continue
+    if (!entry.isIntersecting || (entry.target.matches('.service') && entry.intersectionRatio < .12)) continue
     reveal.unobserve(entry.target)
     if (!reduce.matches) entry.target.classList.add('entered')
   }
 }, {threshold:.12})
-document.querySelectorAll('.service,.split .label,.case,main>section,footer').forEach(node=>reveal.observe(node))
+document.querySelectorAll('.service,.split .label,.case,.simulation,main>section,footer').forEach(node=>reveal.observe(node))
 

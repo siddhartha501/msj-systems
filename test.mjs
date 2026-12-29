@@ -63,6 +63,24 @@ try{
       await page.locator('.teaser').last().click()
       assert(page.url().endsWith('proyectos.html#'+proyectos.at(-1).id))
       assert.equal(await page.locator('.case').count(),proyectos.length)
+      const work=page.locator('[data-demo=obra]')
+      if(await work.count()){
+        await work.locator('input').fill('80')
+        assert.match(await work.innerText(),/En tiempo/)
+        await work.locator('input').press('ArrowLeft')
+        assert.match(await work.innerText(),/1 punto porcentual de retraso/)
+      }
+      const stock=page.locator('[data-demo=almacen]')
+      if(await stock.count()){
+        const [buy,issue,reset]=await stock.locator('button').all()
+        await buy.click()
+        assert.match(await stock.innerText(),/23\.33/)
+        for(let i=0;i<3;i++)await issue.click()
+        assert(await issue.isDisabled())
+        await reset.click()
+        assert.match(await stock.innerText(),/200\.00/)
+        assert.equal((await page.locator('header').boundingBox()).y,0)
+      }
       await check()
       await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'})
       assert.deepEqual(await page.evaluate(async()=> (await axe.run()).violations.map(v=>v.id)),[])
@@ -113,8 +131,19 @@ try{
       await page.click('.menu')
     }
     await page.click('nav a[href="#soluciones"]')
+    assert.equal((await page.locator('header').boundingBox()).y,0)
+    assert((await page.locator('#soluciones').boundingBox()).y >= (await page.locator('header').boundingBox()).height-1)
     assert(page.url().endsWith('#soluciones'))
-    for(const item of await page.locator('.service summary').all()) await item.click()
+    assert.deepEqual(await page.locator('.service h3').allTextContents(),soluciones.map(s=>s.nombre))
+    for(const s of soluciones){
+      await page.locator('#'+s.id+' a').click()
+      assert.equal(await page.inputValue('select'),s.nombre)
+    }
+    await page.locator('.privacy-link').click()
+    assert(await page.isVisible('#privacidad p'))
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Shift+Tab')
+    assert(await page.locator(':focus-visible').count())
     await check()
     await page.locator('.service a').first().click()
     assert.equal(await page.inputValue('select'),soluciones[0].nombre)

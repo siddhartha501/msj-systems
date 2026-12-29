@@ -12,16 +12,16 @@ for (const key of ['armadoMs','reposoMs','desarmadoMs','pausaCaosMs']) {
 function required(obj, fields, path) {
   for (const key of fields) {
     if (typeof obj?.[key] !== 'string' || !obj[key].trim())
-      throw Error('Falta texto en contenido.json â†’ '+path+'.'+key)
+      throw Error('Falta texto en contenido.json → '+path+'.'+key)
   }
 }
 required(empresa,['nombre','facebook','titulo','descripcion'],'empresa')
 if(!/^https:\/\/(www\.)?facebook\.com\//i.test(empresa.facebook))
   throw Error('Revisa empresa.facebook en contenido.json')
 for(const [key,items,fields] of [
-  ['soluciones',soluciones,['nombre','resumen','pregunta','ejemplo']],
+  ['soluciones',soluciones,['id','grupo','nombre','problema','resumen','cta']],
   ['pasos',pasos,['nombre','detalle']],
-  ['proyectos',proyectos,['id','nombre','resumen','problema','solucion']]
+  ['proyectos',proyectos,['id','nombre','resumen','problema','solucion','stack','entrega','restriccion']]
 ]){
   if(!Array.isArray(items) || (!items.length && key!=='proyectos'))
     throw Error('Revisa la lista '+key+' en contenido.json')
@@ -30,7 +30,7 @@ for(const [key,items,fields] of [
 required(textos,['avisoCorreo','avisoRed','copiar','enviar','consulta',...Object.keys(textos)],'textos')
 
 const ids = new Set()
-for (const p of proyectos) {
-  if (!/^[a-z0-9-]+$/.test(p.id) || ids.has(p.id)) throw Error('Revisa el identificador de proyecto '+p.id)
+for (const p of [...soluciones,...proyectos]) {
+  if (!/^[a-z0-9-]+$/.test(p.id) || ids.has(p.id)) throw Error('Revisa el identificador '+p.id)
   ids.add(p.id)
 }

@@ -25,10 +25,14 @@ export async function portfolio(projects, escape, heading) {
     </div>` : ''
     return `<article class="case" id="${p.id}"><div>
       <p class="label">${escape(p.area || heading)}</p><h2>${escape(p.nombre)}</h2>
-      <p class="question">${escape(p.problema)}</p><p>${escape(p.solucion)}</p>
+      <dl class="facts">
+        ${[['Problema',p.problema],['Alcance',p.solucion],['Tecnologías',p.stack],['Entrega y estado',p.entrega],['Restricciones',p.restriccion]].map(([label,value])=>`<dt>${label}</dt><dd>${escape(value)}</dd>`).join('')}
+      </dl>
       ${p.limites?.length ? `<h3>Recursos disponibles</h3><ul>${p.limites.map(limit=>'<li>'+escape(limit)+'</li>').join('')}</ul>` : ''}
       ${(p.decisiones ?? []).map(d=>`<details><summary>${escape(d.titulo)}<span class="plus" aria-hidden="true"></span></summary><p>${escape(d.detalle)}</p></details>`).join('')}
-    </div>${gallery}</article>`
+    </div><div class="showcase">${gallery}
+      ${p.demo ? `<div class="simulation" data-demo="${escape(p.demo)}" hidden></div>` : ''}
+    </div></article>`
   }))
   return `<section id="proyectos" class="tint block"><div class="wrap">${cases.join('')}</div>
     <dialog aria-label="Captura ampliada"><form method="dialog"><button autofocus>Cerrar ×</button></form><div class="viewer"></div></dialog>

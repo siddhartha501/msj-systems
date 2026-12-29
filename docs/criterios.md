@@ -31,7 +31,7 @@ Se ejecutó npm test con Node 24.14.1 y Chrome en Windows, vía HTTP local. Pasa
 
 Las pruebas revisan ancho de documento, imágenes, anclas, errores HTTP y de consola, Tab y Escape en el menú móvil, apertura de servicios, selección contextual, validación del campo obligatorio, portapapeles simulado con y sin permiso, enlace al perfil, control de la ilustración con teclado y botones, preferencia de movimiento, visibilidad de los cinco pasos de metodología y desplazamiento al contacto. Se probó con movimiento reducido y normal. axe-core no detectó infracciones en el estado inicial de las siete vistas. Esto no certifica WCAG.
 
-La carpeta compilada sin dominio contiene 22 archivos y ocupa 802580 bytes. Chrome registró 332 811 bytes en la portada de cuerpos de recursos secundarios por vista en estas pruebas con densidad 1. La medida excluye el documento y las cabeceras. No se midieron datos de campo ni puntuaciones Lighthouse. Faltan pruebas con lectores de pantalla, dispositivos físicos, otros motores, alojamiento y recepción de correo real.
+La configuración actual de GitHub Pages y los resultados de laboratorio están en [QA](qa.md).
 
 
 ## Revisión de portada interactiva
@@ -77,3 +77,13 @@ Las galerías avanzan cada 7,5 segundos con un fundido de 1400 ms. Elegir una ca
 Los cinco pasos se leen juntos. Se usa una lista ordenada horizontal en escritorio y vertical en pantallas de hasta 1000 px. La geometría se ensambla progresivamente y conserva el orden visual con movimiento reducido. La [guía de procesos de USWDS](https://designsystem.digital.gov/components/process-list/) recomienda distinguir cada fase y [Nielsen Norman Group](https://www.nngroup.com/articles/accordions-complex-content/) advierte del esfuerzo de abrir repetidamente paneles para entender una secuencia.
 
 La portada identifica los dos servicios principales en el H1. El pie permite regresar a las secciones desde ambas páginas. Los HTML raíz se generan desde la misma plantilla que dist. Se comprobó la navegación local y la del ZIP extraído sin conexión.
+
+## Servicios adicionales y referencias
+
+- [Tableros de indicadores](https://www.microsoft.com/es-mx/power-platform/products/power-bi) para comparar avances de obra o movimientos de almacén por periodo. Priorizar por afinidad con los dos casos.
+- [Reservas en línea](https://workspace.google.com/intl/es/resources/appointment-scheduling/) para convertir visitas de una página comercial en citas según disponibilidad.
+- [Seguimiento comercial](https://www.hubspot.es/products/sales) para asignar consultas y programar el siguiente contacto.
+
+La oferta incluye estos tres servicios. Al cotizar, confirmar el alcance, los costos de licencias y el soporte disponible. La declaración de uso de los dos sistemas procede del responsable del sitio. Mantener separada la condición de prototipo de la firma electrónica.
+
+Los títulos identifican el servicio y permiten recorrer la lista por encabezados, siguiendo la [guía de GOV.UK](https://design-system.service.gov.uk/styles/headings/). Los ejemplos son ilustrativos. La animación de los triángulos se activa una vez por tarjeta y se omite cuando se solicita movimiento reducido según la [guía de W3C sobre animaciones por interacción](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).

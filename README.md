@@ -1,6 +1,6 @@
 # MSJ Systems
 
-Sitio corporativo estático en español. Abre [index.html](index.html) en la raíz con doble clic. Conserva dist junto a los dos HTML de la raíz. La compilación genera esas entradas y [dist/index.html](dist/index.html) desde src/index.html, que es una plantilla. Para compartir sin instalar nada, ejecuta `python qa/compartir.py` después de compilar y envía MSJ-Systems.zip. Para desarrollo se recomienda servirlo por HTTP local.
+Sitio corporativo estático en español. Abre [index.html](index.html) en la raíz con doble clic. Conserva dist junto a los dos HTML de la raíz. La compilación genera esas entradas y [dist/index.html](dist/index.html) desde src/index.html, que es una plantilla. Para compartir sin instalar nada, ejecuta `python empaquetar.py` después de compilar y envía MSJ-Systems.zip. Para desarrollo se recomienda servirlo por HTTP local.
 
 ## Ejecución en Windows
 
@@ -44,10 +44,26 @@ El JSON se incorpora al HTML al compilar. Funciona sin peticiones de datos y sin
 
 1. Confirmar el alcance de automatización de reportes y los cinco pasos propuestos. Si cambia la oferta, ajustar soluciones y pasos.
 2. Completar empresa.correo con el buzón comercial autorizado. Mientras esté vacío, se ofrece copiar la solicitud para pegarla en Facebook. Si el navegador impide usar el portapapeles, se muestra texto seleccionable. Confirmar que el perfil permite mensajes antes de publicar. Al configurarlo, aparece la dirección y se prepara un enlace mailto. El visitante necesita una aplicación de correo configurada y debe confirmar el envío. Verificar la recepción desde una cuenta de prueba autorizada. No hay servidor de envío.
-3. Completar empresa.url con la raíz HTTPS del dominio oficial, con barra final. El generador incluirá la URL canónica, Open Graph absoluto, el logotipo estructurado y sitemap.xml con su referencia en robots.txt.
-4. Para añadir un caso, duplica el objeto de Gestión de Obras en proyectos. Usa un id único en minúsculas con guiones, una categoría en area y una frase breve en resumen. El generador crea automáticamente la ficha en portada y el caso en [Proyectos](dist/proyectos.html). Cambia nombre, problema, solucion, limites y decisiones. Guarda imágenes revisadas en assets dentro de una carpeta del proyecto y actualiza capturas con archivo relativo a assets, titulo y alt. Usa nombres simples sin espacios. Los archivos de captura permanecen fuera de la portada. El compilador genera WebP sin pérdida. Para retirar un caso del alojamiento, elimina también del servidor sus imágenes obsoletas. Incluir únicamente textos autorizados y sin información confidencial. Un arreglo vacío omite la sección completa.
+3. La URL de Pages confirmada es https://siddhartha501.github.io/msj-systems/. Si cambia el alojamiento, actualizar empresa.url y verificar las rutas públicas de dist/media en build.mjs.
+4. Para añadir un caso, duplica el objeto de Gestión de Obras en proyectos. Usa un id único en minúsculas con guiones, una categoría en area y una frase breve en resumen. El generador crea automáticamente la ficha en portada y el caso en [Proyectos](dist/proyectos.html). Cambia nombre, problema, solucion, stack, entrega, restriccion, limites y decisiones. Guarda imágenes revisadas en assets dentro de una carpeta del proyecto y actualiza capturas con archivo relativo a assets, titulo y alt. Usa nombres simples sin espacios. Los archivos de captura permanecen fuera de la portada. El compilador genera WebP sin pérdida. Para retirar un caso del alojamiento, elimina también del servidor sus imágenes obsoletas. Incluir únicamente textos autorizados y sin información confidencial. Un arreglo vacío omite la sección completa.
 5. Ejecutar `npm.cmd test` y revisar la salida. La prueba del portapapeles solo se ejecuta sin correo. Revisar manualmente el correo y enlaces del dominio cuando existan.
 
 ## Despliegue autorizado
 
-Copiar únicamente el contenido recién generado de dist a la raíz de un alojamiento estático con HTTPS. Conservar media y el archivo OFL. Configurar index.html como portada y compresión Brotli o gzip para HTML, CSS y JS. Revalidar los archivos al actualizar porque sus nombres son estables. Comprobar en producción portada, favicon, robots.txt, sitemap.xml, contacto, vista móvil y metadatos compartidos. No subir originales, fuentes del proyecto, pruebas ni node_modules. El ZIP entregado es una instantánea previa a configurar correo y dominio. Regenerarlo después de compilar con `Compress-Archive -Path dist/* -DestinationPath msj-web.zip -Force`.
+Para el sitio actual en GitHub Pages, conservar index.html, proyectos.html, sitemap.xml y robots.txt en la raíz junto con dist. Verificar que los recursos nuevos de dist se incluyan en la entrega, ya que .gitignore ignora los archivos nuevos de esa carpeta. Para recompilar se requiere el paquete local MSJ-Systems con los originales de marca, excluido de Git. El ZIP se abre directamente y conserva las canónicas de Pages.
+
+El sitemap incluye portada y proyectos. En un sitio de proyecto alojado dentro de /msj-systems/, el robots.txt de esa carpeta no controla el dominio. Ver [notas de QA](docs/qa.md). No se modificó el sitio de la cuenta. No realizar publicaciones ni agregar enlaces de clientes sin autorización de alcance, marca y material visual.
+
+Ejecutar `node medir.mjs` después de compilar para repetir las mediciones locales en Chrome. El informe se guarda en qa/metricas.json. La herramienta de medición no forma parte del sitio público.
+
+## Servicios y simulaciones
+
+Cada tarjeta incluye un nombre, un ejemplo cotidiano (`problema`), una solución breve (`resumen`) y una acción (`cta`). Edita las tarjetas en `soluciones` de `src/contenido.json` y los iconos en `src/iconos.json`. Mantén alineados los entregables de documentación con la propuesta comercial de cada proyecto.
+
+La propiedad opcional `demo` activa el ejemplo de avance (`obra`) o de inventario (`almacen`). Para retirar un ejemplo, elimina esa propiedad y revisa el texto de entrega. La lógica vive en `src/demos.js`. Usa solo datos ficticios y se reinicia al recargar.
+
+Ejecuta `npm run build`, `npm test` y después `python empaquetar.py` para actualizar el sitio local y los dos ZIP con index.html en la raíz.
+
+## Recorrido de la página
+
+El inicio presenta la oferta, agrupa las soluciones por necesidad, muestra los proyectos, explica el proceso y los entregables y cierra con el contacto. La navegación y el pie siguen ese orden. En `src/contenido.json`, usa el mismo valor de `grupo` para reunir servicios. Los grupos se muestran en el orden de su primera aparición. Mantén juntas sus tarjetas para que el formulario siga el mismo orden. Los ejemplos de la metodología ilustran un pedido de inventario y se pueden editar en `pasos`.

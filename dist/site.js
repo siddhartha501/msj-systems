@@ -23,8 +23,12 @@ document.addEventListener('keydown', e => {
 })
 document.addEventListener('click', e => {
   if (!nav.hidden && mobile.matches && !menu.contains(e.target)) toggleMenu(false)
-  const service = e.target.closest('[data-service]')
-  if (service) form.elements.tipo.value = service.dataset.service
+  const service = e.target.closest('[data-solution]')
+  if (service && form) {
+    form.elements.tipo.value = service.dataset.solution
+    form.dispatchEvent(new Event('input'))
+  }
+  if (e.target.closest('.privacy-link')) document.querySelector('#privacidad').open = true
 })
 document.addEventListener('focusin', e => {
   if (!nav.hidden && mobile.matches && !e.target.closest('header')) toggleMenu(false)
@@ -193,10 +197,72 @@ if(dialog){
 // El contenido sigue visible sin JavaScript o con movimiento reducido.
 const reveal = new IntersectionObserver(entries => {
   for (const entry of entries) {
-    if (!entry.isIntersecting) continue
+    if (!entry.isIntersecting || (entry.target.matches('.service') && entry.intersectionRatio < .12)) continue
     reveal.unobserve(entry.target)
     if (!reduce.matches) entry.target.classList.add('entered')
   }
 }, {threshold:.12})
-document.querySelectorAll('.service,.split .label,.case,main>section,footer').forEach(node=>reveal.observe(node))
+document.querySelectorAll('.service,.split .label,.case,.simulation,main>section,footer').forEach(node=>reveal.observe(node))
 
+
+// Ejemplos locales. El estado dura únicamente mientras la página está abierta.
+const simulations = {
+  obra(panel) {
+    panel.innerHTML = `
+      <p class="label">Simulación · Gestión de Obras</p>
+      <h3>¿Va a tiempo la instalación eléctrica?</h3>
+      <p>El programa marca un 80 %. Mueve el control para comparar el avance de hoy.</p>
+      <label>Avance real
+        <input type="range" min="0" max="100" value="65" step="1">
+      </label>
+      <output></output>`
+    const input = panel.querySelector('input')
+    const output = panel.querySelector('output')
+    function render() {
+      const gap = input.valueAsNumber - 80
+      const unit = Math.abs(gap) === 1 ? 'punto porcentual' : 'puntos porcentuales'
+      const result = gap === 0 ? 'En tiempo' :
+        Math.abs(gap)+' '+unit+(gap < 0 ? ' de retraso' : ' de adelanto')
+      output.textContent = input.value+' % · '+result
+      input.setAttribute('aria-valuetext',input.value+' por ciento')
+    }
+    input.oninput = render
+    render()
+  },
+  almacen(panel) {
+    panel.innerHTML = `
+      <p class="label">Simulación · NEXO</p>
+      <h3>Prueba un movimiento de almacén</h3>
+      <p>Empieza con 10 carpetas a $20 cada una. Compra otras a $30 o registra una entrega.</p>
+      <div class="moves">
+        <button type="button">Comprar 5</button>
+        <button type="button">Entregar 5</button>
+        <button type="button">Reiniciar</button>
+      </div>
+      <output></output>`
+    const [buy,issue,reset] = panel.querySelectorAll('button')
+    const output = panel.querySelector('output')
+    const money = new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'})
+    let units, total
+    function render() {
+      issue.disabled = units < 5
+      output.textContent = units+' en stock · Costo promedio '+(units ? money.format(total/units) : '—')+' · Valor total '+money.format(total)
+      if (!reduce.matches) output.animate([{opacity:.6},{opacity:1}],{duration:450})
+    }
+    buy.onclick = () => { units += 5; total += 150; render() }
+    issue.onclick = () => {
+      if (units < 5) return
+      total *= (units-5)/units
+      units -= 5
+      render()
+    }
+    reset.onclick = () => { units = 10; total = 200; render() }
+    reset.onclick()
+  }
+}
+for(const panel of document.querySelectorAll('[data-demo]')){
+  const key = panel.dataset.demo
+  if(!Object.hasOwn(simulations,key)) continue
+  simulations[key](panel)
+  panel.hidden = false
+}

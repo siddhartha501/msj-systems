@@ -17,17 +17,17 @@
   <link rel="stylesheet" href="site.css">
   <script defer src="site.js"></script>
 </head>
-<body>
+<body id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <svg class="symbols" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol></svg>
-<header class="dark" id="inicio">
+<header class="dark">
   <div class="wrap bar">
-    <a href="#inicio" class="brand" aria-label="{{nombre}}, volver al inicio"><img src="media/MSJ-Monograma-Blanco.svg" width="124" height="52" alt="{{nombre}}"></a>
+    <a href="#inicio" class="brand" aria-label="{{nombre}}, volver al inicio"><img src="media/MSJ-Principal-Blanco.svg" width="142" height="70" alt="{{nombre}}"></a>
     <button hidden class="menu" aria-controls="links" aria-expanded="false" aria-label="Menú"><span></span></button>
     <nav id="links" aria-label="Principal">
       <a href="#soluciones">{{soluciones}}</a>
-      <a href="#metodologia">{{metodologia}}</a>
       {{proyectosNav}}
+      <a href="#metodologia">{{metodologia}}</a>
       <a href="#nosotros">{{nosotros}}</a>
     </nav>
     <a class="button outline" href="#contacto">{{contacto}} <svg aria-hidden="true" class="diagonal"><use href="#arrow"/></svg></a>
@@ -54,18 +54,21 @@
   </section>
   <section id="soluciones" class="tint block">
     <div class="wrap">
+      <p class="label">{{soluciones}}</p>
       <h2>{{oferta}}</h2>
-      <div class="services">{{servicios}}</div>
+      {{servicios}}
     </div>
   </section>
-  <section class="wrap block" id="metodologia" aria-labelledby="proceso">
+  {{portfolio}}
+  <section class="tint block" id="metodologia" aria-labelledby="proceso">
+    <div class="wrap">
     <div class="method-heading">
       <div><p class="label">{{metodologia}}</p><h2 id="proceso">{{proceso}}</h2></div>
       <p>{{enfoque}}</p>
     </div>
     <ol class="process" role="list">{{pasos}}</ol>
+    </div>
   </section>
-  {{portfolio}}
   <section id="nosotros" class="dark block">
     <div class="wrap split">
       <div><p class="label">{{nosotros}}</p><h2>{{identidad}}</h2></div>
@@ -86,6 +89,7 @@
       <label>{{campo}}
         <textarea name="proyecto" required rows="4" maxlength="950" placeholder="{{sugerencia}}"></textarea>
       </label>
+      <a class="privacy-link" href="#privacidad">Aviso de privacidad</a>
       <p id="aviso">{{aviso}}</p>
       <button class="button" aria-describedby="aviso">{{accion}} <svg aria-hidden="true"><use href="#arrow"/></svg></button>
       <div class="feedback" hidden>
@@ -94,7 +98,11 @@
         <a href="{{facebook}}" target="_blank" rel="noopener noreferrer">{{red}} ↗</a>
       </div>
     </form>
-    <noscript>Activa JavaScript para preparar tu solicitud.</noscript>
+    <noscript>Puedes comunicarte directamente desde el enlace a Facebook.</noscript>
+    <details id="privacidad">
+      <summary>Aviso de privacidad del formulario<span class="plus" aria-hidden="true"></span></summary>
+      <p>El texto que escribes se prepara en tu dispositivo. Este sitio no lo guarda ni lo transmite a MSJ Systems. Al copiarlo, queda en tu portapapeles. Si envías el mensaje por Facebook o correo, ese servicio procesa los datos según sus propias condiciones. Evita incluir contraseñas, datos personales de terceros o documentos confidenciales.</p>
+    </details>
   </section>
 </main>
 <footer class="dark">
@@ -102,8 +110,8 @@
     <img src="media/MSJ-Principal-Blanco.svg" alt="{{nombre}}" width="274" height="136">
     <div role="navigation" aria-label="Índice del sitio" class="site-map">
       <a href="{{base}}#soluciones">{{soluciones}}</a>
-      <a href="{{base}}#metodologia">{{metodologia}}</a>
       {{proyectosNav}}
+      <a href="{{base}}#metodologia">{{metodologia}}</a>
       <a href="{{base}}#nosotros">{{nosotros}}</a>
       <a href="{{base}}#contacto">{{contacto}}</a>
     </div>

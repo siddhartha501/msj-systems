@@ -36,10 +36,15 @@ img{display:block;height:auto}
 .block{padding-block:var(--space)}
 .bar,.actions,.button,.actions a,footer a,nav,summary,.label{display:flex;align-items:center}
 .bar{justify-content:space-between;min-height:92px}
-header{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:4}
+html{scroll-padding-top:100px}
+@media(max-width:760px){
+  html{scroll-padding-top:84px}
+  header{max-height:85dvh;overflow:auto}
+}
 header.dark,.hero.dark{background:#0d1c30}
 header .bar{border-bottom:1px solid #ffffff26}
-.brand{margin-left:-7px}
+.brand{margin-left:-9px}.brand img{display:block;height:auto}
 nav{gap:var(--gap)}
 nav a,.button,.actions a,footer a{text-decoration:none;font-size:var(--small);gap:12px}
 nav a{position:relative;padding:12px 0}
@@ -74,23 +79,20 @@ p{color:var(--muted);max-width:58ch}
 .actions a:not(.button),footer a{min-height:44px}
 .actions a:not(.button):hover,footer a:hover{text-decoration:underline}
 .tint{background:var(--msj-fondo-claro);padding-top:clamp(46px,4.6vw,72px)}
-.services{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px}
+.group-title{margin:44px 0 24px;max-width:none}
+.group-title::before{display:none}
+.group-title::after{content:"";height:1px;background:var(--line);flex:1}
+.services{display:grid;grid-template-columns:repeat(3,1fr)}
 .service{padding-inline:var(--gap);border-left:1px solid var(--line)}
 .service:nth-child(3n+1){padding-left:0;border:0}
-.service:nth-child(n+4){margin-top:36px}
-.service:last-child{padding-right:0}
+@media(min-width:961px){.service:nth-child(n+4){margin-top:36px}}
+.service:nth-child(3n){padding-right:0}
 summary{list-style:none;gap:16px;font-size:var(--large);letter-spacing:-.03em;line-height:1.28}
-.service summary{display:grid;grid-template-columns:1fr auto;gap:24px 10px}
-.service svg{width:46px;height:46px;grid-column:1/-1}
-.benefit{grid-column:1/-1;font:400 var(--body)/1.65 Montserrat,Arial,sans-serif;letter-spacing:normal;color:var(--muted)}
 .plus{position:relative;width:19px;height:19px;margin-left:auto;flex:none}
 .plus::before,.plus::after{content:'';position:absolute;top:9px;width:100%;height:2px;background:currentColor}
 .plus::after{transform:rotate(90deg);transition:transform .2s}
 [open]>summary .plus::after{transform:none}
 summary:hover{color:#375d87}
-.service p,article p{margin-top:14px}
-.service div{border-top:1px solid var(--line);margin-top:22px;padding-top:22px}
-.service a{display:inline-block;margin-top:16px;font-size:var(--small);font-weight:bold}
 h3{font-size:1.1rem;letter-spacing:-.02em;line-height:1.5}
 .split{display:grid;grid-template-columns:40% 50%;justify-content:space-between}
 .split h2+p,.split p+p,.split p+a,article{margin-top:22px}
@@ -111,7 +113,6 @@ footer img{margin-left:-16px}
   .service{padding-inline:18px}
 }
 @media(min-width:961px) and (max-width:1160px){
-  .service summary{grid-template-rows:auto minmax(2.56em,auto) auto;align-items:start;row-gap:16px}
 }
 @media(max-width:960px){
   .actions{gap:12px}
@@ -119,14 +120,12 @@ footer img{margin-left:-16px}
   .actions .button{padding-inline:14px}
   .diagram{width:100%}
   nav{gap:18px}
-  .services{grid-template-columns:1fr;margin-top:24px}
+  .group-title{margin:28px 0 0}
+  .services{grid-template-columns:1fr}
+  .services .service:first-child{border-top:none;padding-top:12px}
   .service,.service:nth-child(n){padding:24px 0;border:0;border-top:1px solid var(--line)}
-  .service summary{grid-template-columns:52px 1fr auto}
   .service svg{grid-column:auto;width:36px;height:36px}
   .service p{max-width:none}
-  .service div{border:0;padding:0}
-  .service summary{row-gap:8px}
-  .benefit,.service div{margin-left:62px}
   .split{grid-template-columns:42% 52%}
 }
 @media(max-width:760px){
@@ -138,7 +137,7 @@ footer img{margin-left:-16px}
   .actions .button{min-height:48px}
   .diagram{width:min(100%,410px);margin:auto}
   .bar{min-height:76px;gap:15px;flex-wrap:wrap}
-  .brand img{width:110px}
+  .brand img{width:clamp(116px,calc(50vw - 44px),140px)}
   .outline{margin-left:auto;padding:7px 13px;font-size:.81rem;gap:6px;min-height:40px}
   nav{order:4;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding-bottom:16px}
   nav a{border-top:1px solid #ffffff24}
@@ -149,9 +148,6 @@ footer img{margin-left:-16px}
   .menu[aria-expanded=true] span::after{transform:translateY(-4px) rotate(-45deg)}
   .split{grid-template-columns:100%;gap:32px}
   .label{margin-bottom:16px;font-size:.71rem}
-  .service summary{grid-template-columns:37px 1fr auto}
-  .benefit,.service div{margin-left:0}
-  .service svg{width:30px}
   footer .bar{flex-direction:column}
   footer img{margin:0}
   .dark .split>div+div{font-size:var(--body)}
@@ -180,9 +176,31 @@ footer img{margin-left:-16px}
 @media(prefers-reduced-motion:no-preference){
   .hero h1 span{animation:headline 1.2s ease-out}
   .entered.label::before{transform-origin:left;animation:rule-in .55s ease-out}
-  .service.entered svg{animation:lift .95s ease-out backwards}
-  .service:nth-child(2).entered svg{animation-delay:.09s}
-  .service:nth-child(3).entered svg{animation-delay:.18s}
+  .service.entered .pieces{display:block;pointer-events:none}
+  .service.entered .pieces path{
+    transform-origin:29px 29px;
+    animation:unfold .38s ease-out both;
+  }
+  .service.entered .glyph{animation:reveal-icon .22s ease-out .12s backwards}
+  .service.entered .glyph path{
+    transform-box:fill-box;
+    transform-origin:var(--pivot,center);
+    animation:.42s cubic-bezier(.2,.7,.2,1) var(--start,.2s) backwards;
+    animation-name:var(--gesture,none);
+  }
+  .web path:last-child{--gesture:expand-code}
+  .agenda path:last-child{--gesture:ink;stroke-dasharray:1 1}
+  .eventos path:nth-child(2){--gesture:fold;--pivot:top}
+  .tiendas path{--gesture:roll}
+  .crm path:last-child{--gesture:filter-in}
+  .gestion path:first-child{--gesture:lid}
+  .procesos path:nth-child(n+3){--gesture:connect}
+  .datos path:nth-child(n+2){--gesture:grow;--pivot:bottom}
+  .datos path:nth-child(3){--start:.24s}
+  .datos path:nth-child(4){--start:.28s}
+  .datos path:nth-child(5){--start:.32s}
+  .sistema path:first-child{--gesture:left-bracket}
+  .sistema path:nth-child(2){--gesture:right-bracket}
   details[open]>div,.feedback:not([hidden]){animation:lift .24s ease-out}
   a svg,.button svg{transition:translate .2s ease-out}
   a:is(:hover,:focus-visible) .diagonal,.button:hover svg{translate:3px -3px}
@@ -265,7 +283,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 .teasers,.project-close{display:flex;align-items:center;gap:var(--gap);padding-block:48px}
-.teasers>div{flex:0 0 24%}
+.teasers>div{flex:0 0 26%}.teasers .label{margin-bottom:12px}.project-close{flex-wrap:wrap}
 .teasers h2{font-size:1.7rem;margin-bottom:12px}
 .teasers a{font-size:var(--small)}
 .teaser{flex:1;text-decoration:none;border-left:1px solid var(--line);padding-left:var(--gap)}
@@ -281,7 +299,7 @@ nav a[aria-current]{font-weight:bold}
 .case+.case{border-top:1px solid var(--line);padding-top:var(--space)}
 @media(max-width:850px){
   .teasers,.project-close{flex-direction:column;align-items:stretch}
-  .teasers>div{display:flex;justify-content:space-between;align-items:center}
+  .teasers>div{display:grid;gap:10px}.teasers .label{margin:0}
   .teasers h2{font-size:1.45rem;margin:0}
   .teaser{padding:16px 0 0;border:0;border-top:1px solid var(--line)}
 }
@@ -342,4 +360,59 @@ footer .bar{gap:22px}
 @media(max-width:960px){
   footer .bar{flex-wrap:wrap;justify-content:space-around}
   .site-map{column-gap:20px}
+}
+.service{display:flex;flex-direction:column;align-items:flex-start;margin:0}
+.service svg{overflow:visible;width:46px;height:46px;margin-bottom:18px}
+.service h3{font-size:var(--large);line-height:1.22}
+.service p{margin:0 0 12px;max-width:38ch}
+.service .pain{margin:12px 0 8px;color:var(--ink);font-weight:700;font-size:.94rem}
+:where(.service) .pieces{display:none}
+@keyframes unfold{
+  from{translate:var(--offset);rotate:var(--angle)}
+  36%{translate:0 0;rotate:0deg;opacity:1}
+  to{translate:var(--offset);scale:1.28;opacity:0}
+}
+@keyframes reveal-icon{from{opacity:0}}
+@keyframes ink{from{stroke-dashoffset:1}}
+@keyframes expand-code{from{scale:.25 1}}
+@keyframes fold{from{scale:1 -.45}}
+@keyframes roll{from{translate:-12px 0}}
+@keyframes filter-in{from{translate:0 -6px;scale:1.4 1}55%{translate:0 4px;scale:.62 1}}
+@keyframes lid{from{translate:0 -7px}}
+@keyframes connect{from{rotate:-45deg;opacity:0}}
+@keyframes grow{from{scale:1 .1}}
+@keyframes left-bracket{from{translate:8px 0}}
+@keyframes right-bracket{from{translate:-8px 0}}
+.service a{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;font-size:var(--small);font-weight:bold}
+#nosotros.block{padding-block:clamp(40px,4vw,64px)}
+.facts{margin:24px 0}
+.facts dt{font-weight:bold;margin-top:14px}
+.facts dd{margin:3px 0;color:var(--muted)}
+.privacy-link{font-size:var(--small);width:fit-content}
+#privacidad{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;margin-top:28px}
+#privacidad summary{min-height:44px;font-size:1rem}
+#privacidad p{margin-top:12px;max-width:82ch}
+@media(max-width:960px){
+ .service{display:grid;grid-template-columns:40px 1fr;gap:6px 14px}
+ .service svg{width:36px;height:36px;margin:0}
+ .service p,.service a{grid-column:2;margin:0;max-width:unset}
+}
+
+.showcase{min-width:0}
+.simulation{background:var(--paper);margin-top:24px;padding:clamp(16px,2vw,28px);border-left:3px solid var(--ink)}
+.simulation .label{font-size:.7rem;letter-spacing:.08em;margin:0 0 12px}
+.simulation .label::before{width:22px}
+.simulation p:not(.label){margin:8px 0 14px;font-size:.93rem}
+.simulation label{gap:0}
+.simulation input{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:ew-resize}
+.simulation output{display:block;border-top:1px solid var(--line);padding-top:14px;font-size:.9rem;font-weight:bold}
+.moves{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.moves button{font-weight:bold;font-size:.83rem;min-height:44px;padding:8px 14px;border-radius:var(--radius);border:1px solid var(--ink)}
+.moves button:first-child{background:var(--ink);color:white}
+.moves button:last-child{border-color:transparent;text-decoration:underline}
+.moves button:disabled{opacity:.5;cursor:default}
+@media(prefers-reduced-motion:no-preference){
+ .moves button{transition:transform .24s ease-out}
+ .moves button:enabled:hover{transform:translateY(-2px)}
+ .simulation.entered h3{animation:lift .7s ease-out}
 }

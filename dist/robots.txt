@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://siddhartha501.github.io/msj-systems/sitemap.xml
